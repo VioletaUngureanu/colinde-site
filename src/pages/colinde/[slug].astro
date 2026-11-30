@@ -1,0 +1,50 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { colinde } from "../../data/colinde.js";
+
+export function getStaticPaths() {
+  return colinde.map((c, i) => ({
+    params: { slug: c.slug },
+    props: {
+      carol: c,
+      prev: colinde[i - 1] ?? null,
+      next: colinde[i + 1] ?? null,
+    },
+  }));
+}
+
+const { carol, prev, next } = Astro.props;
+const stanzas = carol.lyrics.split(/\n\s*\n/);
+---
+
+<Layout title={`${carol.title} — Colinde`}>
+  <p><a href="/">← Toate colindele</a></p>
+  <h1>{carol.title}</h1>
+
+  <article style="font-size:1.15rem;">
+    {
+      stanzas.map((stanza) => (
+        <p style="white-space:pre-line;margin:0 0 1.4rem;">{stanza}</p>
+      ))
+    }
+  </article>
+
+  <nav
+    style="display:flex;justify-content:space-between;gap:1rem;margin-top:2rem;border-top:1px solid #334155;padding-top:1rem;"
+  >
+    {
+      prev ? (
+        <a href={`/colinde/${prev.slug}`}>← {prev.title}</a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next ? (
+        <a href={`/colinde/${next.slug}`}>{next.title} →</a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+</Layout>

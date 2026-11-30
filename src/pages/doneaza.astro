@@ -1,0 +1,118 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Suggested amounts in RON (lei). Edit freely.
+const suggested = [25, 50, 100, 200];
+const currency = "lei";
+---
+
+<Layout title="Donează — Colinde">
+  <h1>Susține organizația</h1>
+  <p>
+    Alege o sumă sugerată sau introdu propria sumă. Plata se face securizat prin
+    Stripe — datele cardului nu trec prin acest site.
+  </p>
+
+  <form id="donate-form" style="margin-top:1.5rem;">
+    <div
+      id="amount-buttons"
+      style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-bottom:1.25rem;"
+    >
+      {
+        suggested.map((amt) => (
+          <button
+            type="button"
+            class="amount-chip"
+            data-amount={amt}
+            style="flex:1;min-width:90px;padding:0.8rem;border-radius:10px;border:2px solid #334155;background:var(--panel);color:var(--text);font-size:1.05rem;font-weight:600;cursor:pointer;"
+          >
+            {amt} {currency}
+          </button>
+        ))
+      }
+    </div>
+
+    <label style="display:block;margin-bottom:0.4rem;color:var(--muted);">
+      Sau introdu o sumă:
+    </label>
+    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">
+      <input
+        id="custom-amount"
+        type="number"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        placeholder="ex. 75"
+        style="flex:1;padding:0.8rem 1rem;font-size:1.05rem;border-radius:10px;border:1px solid #334155;background:#0b1220;color:var(--text);"
+      />
+      <span style="color:var(--muted);">{currency}</span>
+    </div>
+
+    <button type="submit" class="btn" id="donate-btn" style="width:100%;padding:0.9rem;">
+      Donează
+    </button>
+    <p id="error" style="color:#f87171;margin-top:1rem;display:none;"></p>
+  </form>
+
+  <script>
+    const chips = document.querySelectorAll(".amount-chip");
+    const custom = document.getElementById("custom-amount");
+    const form = document.getElementById("donate-form");
+    const btn = document.getElementById("donate-btn");
+    const error = document.getElementById("error");
+    let selected = null;
+
+    function clearChips() {
+      chips.forEach((c) => (c.style.borderColor = "#334155"));
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        clearChips();
+        chip.style.borderColor = "var(--accent)";
+        selected = Number(chip.dataset.amount);
+        custom.value = "";
+      });
+    });
+
+    custom.addEventListener("input", () => {
+      clearChips();
+      selected = null;
+    });
+
+    function showError(msg) {
+      error.textContent = msg;
+      error.style.display = "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      error.style.display = "none";
+
+      const amount = selected ?? Number(custom.value);
+      if (!amount || amount < 1) {
+        showError("Te rugăm alege sau introdu o sumă validă.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Se încarcă...";
+
+      try {
+        const res = await fetch("/api/create-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          // Amount sent in the main unit (lei); server converts to bani.
+          body: JSON.stringify({ amount }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Eroare la plată.");
+        window.location.href = data.url;
+      } catch (err) {
+        showError(err.message);
+        btn.disabled = false;
+        btn.textContent = "Donează";
+      }
+    });
+  </script>
+</Layout>

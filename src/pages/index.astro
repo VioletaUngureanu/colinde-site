@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { colinde } from "../data/colinde.js";
+
+// Build a lightweight search index that ships to the browser.
+const index = colinde.map((c) => ({
+  slug: c.slug,
+  title: c.title,
+  // First few words of lyrics, lowercased, for matching.
+  text: c.lyrics.toLowerCase(),
+}));
+---
+
+<Layout title="Colinde — concert">
+  <h1>Colinde</h1>
+  <p>Alege o colindă din listă sau caută după titlu ori versuri.</p>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="Caută o colindă..."
+    autocomplete="off"
+    style="width:100%;padding:0.7rem 1rem;font-size:1rem;border-radius:8px;border:1px solid #334155;background:#0b1220;color:var(--text);margin:1rem 0;"
+  />
+
+  <ul id="song-list" style="list-style:none;padding:0;margin:0;">
+    {
+      colinde.map((c) => (
+        <li
+          data-slug={c.slug}
+          style="background:var(--panel);margin-bottom:0.6rem;border-radius:10px;"
+        >
+          <a
+            href={`/colinde/${c.slug}`}
+            style="display:block;padding:0.9rem 1.1rem;color:var(--text);font-weight:600;"
+          >
+            {c.title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p id="no-results" style="display:none;color:var(--muted);">
+    Nicio colindă găsită.
+  </p>
+
+  <script define:vars={{ index }}>
+    const input = document.getElementById("search");
+    const items = Array.from(document.querySelectorAll("#song-list li"));
+    const noResults = document.getElementById("no-results");
+    const bySlug = Object.fromEntries(index.map((i) => [i.slug, i]));
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let visible = 0;
+      for (const li of items) {
+        const entry = bySlug[li.dataset.slug];
+        const match =
+          !q ||
+          entry.title.toLowerCase().includes(q) ||
+          entry.text.includes(q);
+        li.style.display = match ? "" : "none";
+        if (match) visible++;
+      }
+      noResults.style.display = visible === 0 ? "" : "none";
+    });
+  </script>
+</Layout>
