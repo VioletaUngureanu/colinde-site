@@ -48,7 +48,6 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         --border: #f0ddc9;
         --snow: #ffffff;
         --hills: #ffffff; /* bottom hills: white in light mode */
-        --overlay-color: #ffffff; /* hero vignette closes to white in light mode */
         --header-bg: rgba(255, 255, 255, 0.92);
       }
 
@@ -62,7 +61,6 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         --border: #2a2730;
         --snow: #f5f5f7;
         --hills: #000000; /* bottom hills: black in dark mode */
-        --overlay-color: #0b0b0d; /* hero vignette closes to near-black in dark mode */
         --header-bg: rgba(11, 11, 13, 0.9);
       }
 
@@ -76,6 +74,19 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
         transition: background-color 0.4s ease, color 0.4s ease;
+        /* Discourage selecting/copying the lyrics. Note: this only stops
+           casual copying; the text is still in the public page source. */
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none; /* no long-press copy menu on iOS */
+      }
+      /* Keep form fields usable (typing/editing the donation amount). */
+      input,
+      textarea {
+        -webkit-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
       }
       h1, h2, h3, .display {
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

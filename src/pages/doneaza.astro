@@ -44,9 +44,8 @@ const currency = "lei";
 
     <p class="thanks">Mulțumim mult pentru susținere ❤️</p>
 
-    <!-- Logo placeholder: swap for the real PNG when provided. -->
-    <div class="logo-slot" aria-hidden="true">
-      <div class="logo-placeholder">logo</div>
+    <div class="logo-slot">
+      <img class="logo" src="/images/logo.png" alt="Liga Studenților din Cluj" />
     </div>
   </main>
 </Layout>
@@ -138,22 +137,16 @@ const currency = "lei";
   }
 
   .logo-slot {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
     display: flex;
     justify-content: center;
   }
-  .logo-placeholder {
-    width: 120px;
-    height: 120px;
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    color: var(--muted);
-    font-family: system-ui, sans-serif;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+  .logo {
+    width: auto;
+    height: 56px;
+    max-width: 70%;
+    object-fit: contain;
+    opacity: 0.95;
   }
 </style>
 
