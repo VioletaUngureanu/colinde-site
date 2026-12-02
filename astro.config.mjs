@@ -1,10 +1,11 @@
 import { defineConfig } from "astro/config";
+import netlify from "@astrojs/netlify";
 
-// The site is static, but the donation checkout needs one server endpoint.
-// `output: "server"` with a prerendered-by-default setup lets most pages stay
-// static while `src/pages/api/*` run as serverless functions on deploy.
+// Hybrid rendering: pages are prerendered (static) by default, so the lyrics
+// site is fast static HTML. Only files that opt out with
+// `export const prerender = false` (the Stripe endpoint) run as serverless
+// functions on Netlify.
 export default defineConfig({
-  output: "static",
-  // On Netlify/Vercel/Cloudflare the adapter is added at deploy time.
-  // Locally, `astro dev` runs the API route for us without an adapter.
+  output: "hybrid",
+  adapter: netlify(),
 });
