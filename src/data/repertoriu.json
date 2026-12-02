@@ -1,0 +1,88 @@
+{
+  "categories": [
+    {
+      "id": "sezatoare",
+      "title": "Șezătoare",
+      "carols": [
+        {
+          "id": "sezatoare-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă de versuri...\nAl doilea rând al strofei...\n\nA doua strofă...\nAl doilea rând al strofei..."
+        }
+      ]
+    },
+    {
+      "id": "colind-de-drum",
+      "title": "Colind de drum / de intrare",
+      "carols": [
+        {
+          "id": "colind-de-drum-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    },
+    {
+      "id": "colinde-cu-nasterea",
+      "title": "Colinde cu nașterea",
+      "carols": [
+        {
+          "id": "colinde-cu-nasterea-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    },
+    {
+      "id": "colinde-de-gazda",
+      "title": "Colinde de gazdă",
+      "carols": [
+        {
+          "id": "colinde-de-gazda-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    },
+    {
+      "id": "colinde-alte-tematici",
+      "title": "Colinde pe alte tematici",
+      "carols": [
+        {
+          "id": "colinde-alte-tematici-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    },
+    {
+      "id": "colinde-de-june-si-petit",
+      "title": "Colinde de june și de petit",
+      "carols": [
+        {
+          "id": "colinde-de-june-si-petit-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    },
+    {
+      "id": "colinde-de-multumire",
+      "title": "Colinde de mulțumire și colinda ușii",
+      "carols": [
+        {
+          "id": "colinde-de-multumire-1",
+          "title": "Titlu colindă (exemplu)",
+          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
+          "lyrics": "Prima strofă...\n\nA doua strofă..."
+        }
+      ]
+    }
+  ]
+}

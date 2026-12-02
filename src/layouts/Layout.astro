@@ -1,5 +1,7 @@
 ---
-const { title = "Colinde" } = Astro.props;
+import { categories } from "../data/repertoriu-helper.js";
+
+const { title = "Concert de Colinde Vechi" } = Astro.props;
 ---
 
 <!doctype html>
@@ -7,71 +9,335 @@ const { title = "Colinde" } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ee3124" />
     <title>{title}</title>
+
+    <!-- Set the theme before paint to avoid a flash of the wrong theme.
+         Priority: saved choice -> OS preference. -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
     <style is:global>
+      /* ---- Palette sampled from the concert poster ---- */
       :root {
-        --bg: #0f172a;
-        --panel: #1e293b;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #f59e0b;
-        --accent-dark: #d97706;
+        --red: #ee3124;
+        --red-deep: #c2231a;
+        --gold: #ffd400;
+        --gold-deep: #f0b800;
+        --ink: #141414;
+
+        /* Light theme (default) */
+        --bg: #ffffff;
+        --surface: #fff8f0;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --accent: var(--red);
+        --accent-2: var(--gold-deep);
+        --border: #f0ddc9;
+        --snow: #ffffff;
+        --header-bg: rgba(255, 255, 255, 0.92);
       }
+
+      [data-theme="dark"] {
+        --bg: #0b0b0d;
+        --surface: #16151a;
+        --text: #f3efe9;
+        --muted: #9a938a;
+        --accent: #ff5a46;
+        --accent-2: var(--gold);
+        --border: #2a2730;
+        --snow: #f5f5f7;
+        --header-bg: rgba(11, 11, 13, 0.9);
+      }
+
       * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-family: "Georgia", "Times New Roman", serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.4s ease, color 0.4s ease;
       }
-      a { color: var(--accent); text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      header {
-        padding: 1.25rem 1.5rem;
-        border-bottom: 1px solid #334155;
+      h1, h2, h3, .display {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      a { color: var(--accent); }
+
+      /* ---- Fixed top bar with burger + theme toggle ---- */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0.75rem;
+        padding: 0 14px;
+        background: var(--header-bg);
+        backdrop-filter: blur(8px);
+        z-index: 100;
+        border-bottom: 1px solid var(--border);
       }
-      header .brand { font-size: 1.4rem; font-weight: 700; color: var(--text); }
-      nav a { margin-left: 1rem; }
-      main { max-width: 820px; margin: 0 auto; padding: 1.5rem; }
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        cursor: pointer;
+        border-radius: 10px;
+        font-size: 1.4rem;
+      }
+      .icon-btn:active { background: var(--surface); }
+      .topbar .brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--accent);
+        letter-spacing: 0.02em;
+      }
+
+      /* ---- Drawer system ---- */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 150;
+      }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(86vw, 360px);
+        background: var(--bg);
+        border-right: 1px solid var(--border);
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+      }
+      .drawer-header .back {
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 6px;
+      }
+      .drawer-title { font-weight: 700; }
+      .drawer-list { list-style: none; margin: 0; padding: 8px 0; }
+      .drawer-list > li > a,
+      .drawer-list > li > button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 14px 18px;
+        font-size: 1.05rem;
+        color: var(--text);
+        background: none;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+      }
+      .drawer-list > li > a:active,
+      .drawer-list > li > button:active { background: var(--surface); }
+      .drawer-cat {
+        padding: 14px 18px 6px;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+      .drawer-song {
+        display: block;
+        padding: 10px 18px 10px 30px;
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .drawer-song:active { background: var(--surface); }
+
+      /* Hide the sub-drawer until opened */
+      #drawer-colinde { transform: translateX(-100%); }
+      #drawer-colinde.open { transform: translateX(0); }
+
       .btn {
         display: inline-block;
         background: var(--accent);
-        color: #1a1203;
-        font-weight: 600;
-        padding: 0.6rem 1.1rem;
-        border-radius: 8px;
+        color: #fff;
+        font-weight: 700;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
         border: none;
         cursor: pointer;
-        font-size: 1rem;
+        font-size: 1.05rem;
+        font-family: system-ui, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(238, 49, 36, 0.3);
       }
-      .btn:hover { background: var(--accent-dark); text-decoration: none; }
-      footer {
-        text-align: center;
-        color: var(--muted);
-        padding: 2rem 1rem;
-        font-size: 0.9rem;
+      .btn:hover { background: var(--red-deep); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
       }
     </style>
   </head>
   <body>
-    <header>
-      <a class="brand" href="/">🎄 Colinde</a>
+    <!-- Top bar: always visible -->
+    <div class="topbar">
+      <button class="icon-btn" id="burger" aria-label="Meniu" aria-expanded="false">☰</button>
+      <span class="brand">Colinde Vechi</span>
+      <button class="icon-btn" id="theme-toggle" aria-label="Schimbă tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Scrim behind drawers -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Main menu drawer -->
+    <aside class="drawer" id="drawer-main" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">Meniu</span>
+        <button class="icon-btn" id="close-main" aria-label="Închide">✕</button>
+      </div>
+      <ul class="drawer-list">
+        <li><button id="open-colinde">Colinde <span>›</span></button></li>
+        <li><a href="/doneaza">Donează</a></li>
+      </ul>
+    </aside>
+
+    <!-- Colinde sub-drawer: categories + songs -->
+    <aside class="drawer" id="drawer-colinde" aria-hidden="true">
+      <div class="drawer-header">
+        <button class="back" id="back-main">‹ Înapoi</button>
+        <span class="drawer-title">Colinde</span>
+        <button class="icon-btn" id="close-colinde" aria-label="Închide">✕</button>
+      </div>
       <nav>
-        <a href="/">Colinde</a>
-        <a href="/doneaza">Donează</a>
+        {
+          categories.map((cat) => (
+            <div>
+              <div class="drawer-cat">{cat.title}</div>
+              {cat.carols.map((carol) => (
+                <a class="drawer-song" href={`/#${carol.id}`} data-song={carol.id}>
+                  {carol.title}
+                </a>
+              ))}
+            </div>
+          ))
+        }
       </nav>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <p>Făcut cu drag pentru concert. 🎶</p>
-    </footer>
+    </aside>
+
+    <slot />
+
+    <script is:inline>
+      // ---- Theme toggle ----
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      function syncIcon() {
+        icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+      }
+      syncIcon();
+      toggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncIcon();
+        // Let the hero (if present) react to the new theme.
+        window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
+      });
+
+      // ---- Drawer logic ----
+      const scrim = document.getElementById("scrim");
+      const drawerMain = document.getElementById("drawer-main");
+      const drawerColinde = document.getElementById("drawer-colinde");
+
+      function openDrawer(d) {
+        d.classList.add("open");
+        d.setAttribute("aria-hidden", "false");
+        scrim.classList.add("open");
+      }
+      function closeAll() {
+        drawerMain.classList.remove("open");
+        drawerColinde.classList.remove("open");
+        drawerMain.setAttribute("aria-hidden", "true");
+        drawerColinde.setAttribute("aria-hidden", "true");
+        scrim.classList.remove("open");
+        document.getElementById("burger").setAttribute("aria-expanded", "false");
+      }
+
+      document.getElementById("burger").addEventListener("click", () => {
+        openDrawer(drawerMain);
+        document.getElementById("burger").setAttribute("aria-expanded", "true");
+      });
+      document.getElementById("close-main").addEventListener("click", closeAll);
+      document.getElementById("close-colinde").addEventListener("click", closeAll);
+      scrim.addEventListener("click", closeAll);
+
+      document.getElementById("open-colinde").addEventListener("click", () => {
+        drawerMain.classList.remove("open");
+        openDrawer(drawerColinde);
+      });
+      document.getElementById("back-main").addEventListener("click", () => {
+        drawerColinde.classList.remove("open");
+        openDrawer(drawerMain);
+      });
+
+      // Tapping a song closes the drawers; the anchor jump handles navigation.
+      document.querySelectorAll(".drawer-song").forEach((a) => {
+        a.addEventListener("click", closeAll);
+      });
+
+      // Close on Escape.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+    </script>
   </body>
 </html>

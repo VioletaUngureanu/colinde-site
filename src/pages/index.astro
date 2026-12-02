@@ -1,68 +1,251 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { colinde } from "../data/colinde.js";
-
-// Build a lightweight search index that ships to the browser.
-const index = colinde.map((c) => ({
-  slug: c.slug,
-  title: c.title,
-  // First few words of lyrics, lowercased, for matching.
-  text: c.lyrics.toLowerCase(),
-}));
+import { categories } from "../data/repertoriu-helper.js";
 ---
 
-<Layout title="Colinde — concert">
-  <h1>Colinde</h1>
-  <p>Alege o colindă din listă sau caută după titlu ori versuri.</p>
+<Layout title="Concert de Colinde Vechi">
+  <!-- ================= HERO ================= -->
+  <!-- Full-screen poster. Snow hills sit at the bottom in both themes.
+       Light: a white overlay rises on scroll. Dark: darkness closes in.
+       (Scroll animation wiring comes in the next pass; the pieces are here.) -->
+  <section class="hero" id="hero">
+    <picture class="hero-img">
+      <source media="(min-width: 768px)" srcset="/images/hero-desktop.png" />
+      <img src="/images/hero-mobile.png" alt="Concert de Colinde Vechi — Cluj-Napoca" />
+    </picture>
 
-  <input
-    id="search"
-    type="search"
-    placeholder="Caută o colindă..."
-    autocomplete="off"
-    style="width:100%;padding:0.7rem 1rem;font-size:1rem;border-radius:8px;border:1px solid #334155;background:#0b1220;color:var(--text);margin:1rem 0;"
-  />
+    <!-- Dark-mode corner star (placeholder: swap for the real drawing later) -->
+    <div class="hero-star" aria-hidden="true">✦</div>
 
-  <ul id="song-list" style="list-style:none;padding:0;margin:0;">
+    <!-- Overlay used by the scroll animation (white rise / dark close-in) -->
+    <div class="hero-overlay" id="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Snowflakes layer (populated by JS in the animation pass) -->
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+
+    <!-- Snow hills at the bottom -->
+    <div class="snow-hills" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none" width="100%" height="100%">
+        <path
+          fill="var(--snow)"
+          d="M0,160 C240,90 420,200 720,150 C1020,100 1200,210 1440,140 L1440,220 L0,220 Z"
+        ></path>
+        <path
+          fill="var(--snow)"
+          opacity="0.85"
+          d="M0,190 C260,140 500,210 720,180 C980,150 1180,215 1440,175 L1440,220 L0,220 Z"
+        ></path>
+      </svg>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">⌄</div>
+  </section>
+
+  <!-- ================= REPERTOIRE ================= -->
+  <main class="repertoire">
     {
-      colinde.map((c) => (
-        <li
-          data-slug={c.slug}
-          style="background:var(--panel);margin-bottom:0.6rem;border-radius:10px;"
-        >
-          <a
-            href={`/colinde/${c.slug}`}
-            style="display:block;padding:0.9rem 1.1rem;color:var(--text);font-weight:600;"
-          >
-            {c.title}
-          </a>
-        </li>
+      categories.map((cat) => (
+        <section class="category" id={`cat-${cat.id}`}>
+          <h2 class="category-title">{cat.title}</h2>
+
+          {cat.carols.map((carol) => (
+            <article class="carol" id={carol.id}>
+              <h3 class="carol-title">{carol.title}</h3>
+              <div class="carol-details">
+                {carol.details.map((line) => (
+                  <p class="carol-detail">{line}</p>
+                ))}
+              </div>
+              <div class="carol-lyrics">
+                {carol.lyrics.split(/\n\s*\n/).map((stanza) => (
+                  <p class="stanza">{stanza}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          {/* Placeholder for the per-category drawing.
+              Replace the inner content with an <img> when art is ready. */}
+          <div class="category-art" data-cat={cat.id} aria-hidden="true">
+            <div class="art-placeholder">
+              <span>desen: {cat.title}</span>
+              <div class="art-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </section>
       ))
     }
-  </ul>
-  <p id="no-results" style="display:none;color:var(--muted);">
-    Nicio colindă găsită.
-  </p>
 
-  <script define:vars={{ index }}>
-    const input = document.getElementById("search");
-    const items = Array.from(document.querySelectorAll("#song-list li"));
-    const noResults = document.getElementById("no-results");
-    const bySlug = Object.fromEntries(index.map((i) => [i.slug, i]));
-
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      let visible = 0;
-      for (const li of items) {
-        const entry = bySlug[li.dataset.slug];
-        const match =
-          !q ||
-          entry.title.toLowerCase().includes(q) ||
-          entry.text.includes(q);
-        li.style.display = match ? "" : "none";
-        if (match) visible++;
-      }
-      noResults.style.display = visible === 0 ? "" : "none";
-    });
-  </script>
+    <!-- ================= FINAL ================= -->
+    <section class="finale">
+      <h2 class="finale-msg">Sărbători fericite!</h2>
+      <a class="btn" href="/doneaza">Donează!</a>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 520px;
+    overflow: hidden;
+    background: var(--red);
+  }
+  .hero-img,
+  .hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-img img { object-fit: cover; object-position: center top; }
+
+  /* Overlay that drives the scroll effect.
+     Light theme: white rising from the bottom.
+     Dark theme: near-black closing in from top + sides (vignette). */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0; /* animated on scroll in the next pass */
+    background: linear-gradient(to top, var(--snow) 0%, transparent 35%);
+  }
+  :global([data-theme="dark"]) .hero-overlay {
+    background:
+      radial-gradient(130% 90% at 50% 120%, transparent 30%, #0b0b0d 75%);
+  }
+
+  .hero-star {
+    position: absolute;
+    top: 72px;
+    right: 22px;
+    font-size: 2.2rem;
+    color: var(--gold);
+    opacity: 0;
+    text-shadow: 0 0 18px rgba(255, 212, 0, 0.6);
+    transition: opacity 0.5s ease;
+    z-index: 5;
+  }
+  :global([data-theme="dark"]) .hero-star { opacity: 1; }
+
+  .snow-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+  .snow-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 24vh;
+    max-height: 200px;
+    z-index: 6;
+    filter: drop-shadow(0 -4px 12px rgba(0, 0, 0, 0.12));
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+    color: var(--snow);
+    z-index: 7;
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  /* ---------- REPERTOIRE ---------- */
+  .repertoire {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 20px 0;
+  }
+  .category { margin-bottom: 8px; }
+  .category-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent-2);
+    padding-bottom: 8px;
+    margin: 40px 0 24px;
+  }
+
+  .carol { margin-bottom: 40px; }
+  .carol-title {
+    font-size: 1.6rem;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .carol-details { margin: 0 0 16px; }
+  .carol-detail {
+    margin: 0;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .carol-lyrics { font-size: 1.15rem; }
+  .stanza { white-space: pre-line; margin: 0 0 1.3rem; }
+
+  /* Per-category art placeholder (empty space + drawing area) */
+  .category-art {
+    min-height: 30vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 24px;
+  }
+  .art-placeholder {
+    width: 100%;
+    max-width: 420px;
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .art-placeholder > span {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .art-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+    align-items: center;
+  }
+  .art-lines span {
+    height: 3px;
+    border-radius: 3px;
+    background: var(--border);
+  }
+  .art-lines span:nth-child(1) { width: 70%; }
+  .art-lines span:nth-child(2) { width: 90%; }
+  .art-lines span:nth-child(3) { width: 55%; }
+
+  /* ---------- FINALE ---------- */
+  .finale {
+    text-align: center;
+    padding: 60px 20px 100px;
+  }
+  .finale-msg {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .carol-title { font-size: 1.9rem; }
+    .finale-msg { font-size: 2.6rem; }
+  }
+</style>
