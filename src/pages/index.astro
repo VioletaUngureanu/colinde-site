@@ -1,7 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { categories } from "../data/repertoriu-helper.js";
-import { drawings } from "../data/drawings.js";
 
 // Refrain/chorus lines are rendered in italics. True colind refrains are the
 // short recurring interjections (e.g. "Florile dalbe", "Domnului, Doamne",
@@ -86,16 +85,10 @@ function stanzasOf(lyrics) {
   <main class="repertoire">
     {
       categories.map((cat) => {
-        const art = drawings[cat.id];
         return (
-          <section
-            class:list={["category", art && `has-art art-${art.shape}`]}
-            id={`cat-${cat.id}`}
-          >
+          <section class="category" id={`cat-${cat.id}`}>
             <h2 class="category-title">{cat.title}</h2>
 
-            {/* Lyrics column. Padded at the bottom so the last carol clears
-                the sticky drawing band and is never hidden behind it. */}
             <div class="category-body">
               {cat.carols.map((carol) => (
                 <article class="carol" id={carol.id}>
@@ -128,31 +121,6 @@ function stanzasOf(lyrics) {
                 </article>
               ))}
             </div>
-
-            {/* Sticky drawing band: pinned to the bottom of the viewport while
-                this section is in view, then scrolls up when the section ends.
-                Skipped for sections with no carols (e.g. Alduitul darurilor). */}
-            {cat.carols.length > 0 && (
-              <div class="art-band" aria-hidden="true">
-                {art && art.shape === "wide" && (
-                  <img class="art-img art-wide-img" src={art.src} alt="" />
-                )}
-                {art && art.shape === "tall" && (
-                  <>
-                    <img class="art-img art-tall-img art-left" src={art.src} alt="" />
-                    <img class="art-img art-tall-img art-right" src={art.src} alt="" />
-                  </>
-                )}
-                {!art && (
-                  <div class="art-placeholder">
-                    <span>desen: {cat.title}</span>
-                    <div class="art-lines">
-                      <span></span><span></span><span></span>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
           </section>
         );
       })
@@ -192,27 +160,23 @@ function stanzasOf(lyrics) {
   }
   .hero-img img { object-fit: cover; object-position: center top; }
 
-  /* Overlay that drives the scroll effect.
-     Light theme: white rising from the bottom (opacity tracks progress).
-     Dark theme: near-black closing in from top + sides (vignette). */
+  /* Overlay that drives the scroll effect: a vignette that closes in from the
+     edges toward the center as scroll progress (--p) grows, in BOTH themes.
+     Light theme closes to white (a snowy whiteout); dark theme to near-black.
+     The transparent window in the middle shrinks as --p goes 0→1. */
   .hero-overlay {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: var(--p, 0);
-    background: linear-gradient(to top, var(--snow) 0%, transparent 60%);
     z-index: 5;
-  }
-  :global([data-theme="dark"]) .hero-overlay {
-    /* The transparent center shrinks as progress grows: darkness closes in. */
     background:
       radial-gradient(
-        calc(150% - var(--p, 0) * 140%) calc(110% - var(--p, 0) * 100%)
-          at 50% 118%,
-        transparent 20%,
-        #0b0b0d 72%
+        calc(150% - var(--p, 0) * 140%) calc(130% - var(--p, 0) * 120%)
+          at 50% 42%,
+        transparent 18%,
+        var(--overlay-color) 68%
       );
-    opacity: calc(0.15 + var(--p, 0) * 0.85);
+    opacity: calc(0.1 + var(--p, 0) * 0.9);
   }
 
   .hero-star {
@@ -275,9 +239,6 @@ function stanzasOf(lyrics) {
   }
 
   /* ---------- REPERTOIRE ---------- */
-  /* Height of the sticky drawing band at the bottom of the screen. */
-  :global(:root) { --art-band-h: 28vh; }
-
   .repertoire {
     max-width: 680px;
     margin: 0 auto;
@@ -293,10 +254,6 @@ function stanzasOf(lyrics) {
     padding-bottom: 8px;
     margin: 40px 0 24px;
   }
-
-  /* Leave room at the bottom of the lyrics so the last verse clears the
-     sticky drawing band and is never covered by it. */
-  .category.has-art .category-body { padding-bottom: var(--art-band-h); }
 
   .carol { margin-bottom: 40px; }
   .carol-title {
@@ -322,75 +279,6 @@ function stanzasOf(lyrics) {
     font-family: system-ui, sans-serif;
     font-size: 0.95rem;
   }
-
-  /* ---------- STICKY DRAWING BAND ---------- */
-  /* Pins to the bottom of the viewport while its section is in view, then
-     scrolls up and away when the section ends (pure CSS sticky). */
-  .art-band {
-    position: sticky;
-    bottom: 0;
-    height: var(--art-band-h);
-    margin-top: calc(-1 * var(--art-band-h));
-    pointer-events: none;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 1;
-  }
-
-  .art-img {
-    max-height: 100%;
-    width: auto;
-    object-fit: contain;
-    object-position: bottom center;
-    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
-  }
-
-  /* Wide drawing: one image, full width of the band. */
-  .art-wide-img {
-    max-width: min(100%, 720px);
-    max-height: 100%;
-  }
-
-  /* Tall drawing: two copies framing the lyrics, one bottom-left, one
-     bottom-right. On narrow phones they sit at the edges. */
-  .art-band:has(.art-tall-img) { justify-content: space-between; padding: 0 2px; }
-  .art-tall-img { max-height: 100%; max-width: 38%; }
-  .art-right { transform: scaleX(-1); } /* mirror so the pair faces inward */
-
-  /* Dashed placeholder for sections without art yet. */
-  .art-placeholder {
-    align-self: center;
-    width: 100%;
-    max-width: 420px;
-    border: 2px dashed var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    color: var(--muted);
-    background: var(--bg);
-  }
-  .art-placeholder > span {
-    font-family: system-ui, sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .art-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 14px;
-    align-items: center;
-  }
-  .art-lines span {
-    height: 3px;
-    border-radius: 3px;
-    background: var(--border);
-  }
-  .art-lines span:nth-child(1) { width: 70%; }
-  .art-lines span:nth-child(2) { width: 90%; }
-  .art-lines span:nth-child(3) { width: 55%; }
 
   /* ---------- FINALE ---------- */
   .finale {
