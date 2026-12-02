@@ -51,29 +51,40 @@ import { categories } from "../data/repertoriu-helper.js";
           {cat.carols.map((carol) => (
             <article class="carol" id={carol.id}>
               <h3 class="carol-title">{carol.title}</h3>
-              <div class="carol-details">
-                {carol.details.map((line) => (
-                  <p class="carol-detail">{line}</p>
-                ))}
-              </div>
-              <div class="carol-lyrics">
-                {carol.lyrics.split(/\n\s*\n/).map((stanza) => (
-                  <p class="stanza">{stanza}</p>
-                ))}
-              </div>
+              {carol.details.filter((line) => line.trim() !== "").length > 0 && (
+                <div class="carol-details">
+                  {carol.details
+                    .filter((line) => line.trim() !== "")
+                    .map((line) => (
+                      <p class="carol-detail">{line}</p>
+                    ))}
+                </div>
+              )}
+              {carol.lyrics.trim() !== "" ? (
+                <div class="carol-lyrics">
+                  {carol.lyrics.split(/\n\s*\n/).map((stanza) => (
+                    <p class="stanza">{stanza}</p>
+                  ))}
+                </div>
+              ) : (
+                <p class="carol-tbd">(versuri în curând)</p>
+              )}
             </article>
           ))}
 
           {/* Placeholder for the per-category drawing.
-              Replace the inner content with an <img> when art is ready. */}
-          <div class="category-art" data-cat={cat.id} aria-hidden="true">
-            <div class="art-placeholder">
-              <span>desen: {cat.title}</span>
-              <div class="art-lines">
-                <span></span><span></span><span></span>
+              Replace the inner content with an <img> when art is ready.
+              Skipped for sections with no carols (e.g. Alduitul darurilor). */}
+          {cat.carols.length > 0 && (
+            <div class="category-art" data-cat={cat.id} aria-hidden="true">
+              <div class="art-placeholder">
+                <span>desen: {cat.title}</span>
+                <div class="art-lines">
+                  <span></span><span></span><span></span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </section>
       ))
     }
@@ -193,6 +204,12 @@ import { categories } from "../data/repertoriu-helper.js";
   }
   .carol-lyrics { font-size: 1.15rem; }
   .stanza { white-space: pre-line; margin: 0 0 1.3rem; }
+  .carol-tbd {
+    color: var(--muted);
+    font-style: italic;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
 
   /* Per-category art placeholder (empty space + drawing area) */
   .category-art {

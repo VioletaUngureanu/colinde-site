@@ -259,7 +259,7 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
       </div>
       <nav>
         {
-          categories.map((cat) => (
+          categories.filter((cat) => cat.carols.length > 0).map((cat) => (
             <div>
               <div class="drawer-cat">{cat.title}</div>
               {cat.carols.map((carol) => (

@@ -5,82 +5,339 @@
       "title": "Șezătoare",
       "carols": [
         {
-          "id": "sezatoare-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă de versuri...\nAl doilea rând al strofei...\n\nA doua strofă...\nAl doilea rând al strofei..."
+          "id": "zidirea-manastirii",
+          "title": "F: Zidirea mănăstirii",
+          "details": [
+            "Colindă mito-religioasă. Geaca, CJ. Inf. Damian Iuliana, 1964.",
+            "Repertoriu: Ioan Bocșa și Ansamblul ICOANE."
+          ],
+          "lyrics": "Pă marjinea Dunării,\nPă marjinea Dunării,\nR: Domnului, Domnului, Domn,\nO mănăstire zîde.\n\nMăcar cât zîua zîdere,\nNoaptea tăt să răsîpte.\n\nConstantinu-i om cuminte,\nLu' Dumnezo s-o rugat,\n\nCa să-i deie lui pân' visu,\nCum să steie ș-a lui zîd.\n\nDumnezo l-o ascultat\nȘi noaptea pân' vis i-o dat,\n\nSă zîdeasc-un trup de om,\nDin a lor tustrii soțîi,\nR: Domnului, Domnului, Domn,\nCare-a mere mai întâi.\n\nConstantin îi om cuminte,\nDimineața s-o sculat,\nR: Domnului, Domnului, Domn,\nLa nevast-o cuvântat.\n\n- Nevastă, dragă nevastă,\nNu păzî cu prânzu' tare,\nR: Domnului, Domnului, Domn,\nPână-n răsărit de soar'.\n\nNevasta nu l-o-ascultat,\nDimineață s-o sculat.\n\nȘî prânzuțu l-o gătat,\nLa Constantin o-alergat."
+        },
+        {
+          "id": "colinda-ina",
+          "title": "Colindă Ina",
+          "details": [
+            "",
+            ""
+          ],
+          "lyrics": ""
+        },
+        {
+          "id": "florile-s-dalbe-ler-de-mar",
+          "title": "B: Florile-s dalbe, ler de măr",
+          "details": [
+            "Streza Cârțișoara, SB. Inf.: grup bărbați.",
+            "Cul.: Traian Cânduleț, 1973. Tr.: Alina Stan."
+          ],
+          "lyrics": "Florile-s dalbe, ler de măr,\nDa te scoală, tu, domn bunu,\nȘi scoa-lă şi feții tăi,\n\nFlorile-s dalbe, ler de măr,\nFețî tăi, fetele tale,\nFete-n casă măturare.\n\nFlorile-s dalbe, ler de măr,\nFețî porțî deschideare,\nCă nu vine cine vine,\n\nFlorile-s dalbe, ler de măr,\nDa vin junii lui Crăciunu,\nIar din-tr-înşii cine vine?\n\nFlorile-s dalbe, ler de măr,\nVine Domnul Dumnezeu,\nFrumos Domn împodobitu:\n\nFlorile-s dalbe, ler de măr,\nCu veştmântu-i mohorâtu,\nLungu-i lung până-n pământu,\n\nFlorile-s dalbe, ler de măr,\nLargu-i larg prejur pământu,\nIar în jurul poaleloru,\n\nFlorile-s dalbe, ler de măr,\nLuce stele mărunțele,\nMai în sus la d-umerele,\n\nFlorile-s dalbe, ler de măr,\nLuce stele mai mărele,\nMai în sus la d-umerei,\n\nFlorile-s dalbe, ler de măr,\nLuce doi luceferei,\nIar din spate şi din pieptu,\n\nFlorile-s dalbe, ler de măr,\nLuce luna cu lumina,\nSoare-le cu razele.\n\n*Se adaugă și cealaltă grupă:\nFlorile-s dalbe, ler de măr,\nŞî te, gazdo, veseleşte\nNe-nchi-năm cu sănătate!"
+        },
+        {
+          "id": "zicala-de-drum",
+          "title": "B: Zîcală de drum",
+          "details": [
+            "Dumbrava de Mureș, MS.",
+            ""
+          ],
+          "lyrics": "Păi până codru frunza-și țîne\nPăi tăți voinicii o duc bine\nPăi dacă codru frunza-și lasă\nPăi tăți voinicii trag acasă\n\nRecitativ vornic: Hai ha, mă\nIo-s tăt roșu ca focu', mă\nȘi-s nealcoș ca și floarea, mă\nPăi până mi-i dragă lumea, mă\nCă dac-oi îmbătrîni, mă\nLumea-ntreagă nu mi-a și, mă.\n\nRecitativ vornic: Hai ha, mă\nPăi codrule te-ai lăudat, mă\nPăi, că mi-i da leagăn și pat, mă\nNuma să mă fac pribeag, mă\nDa eu pribeag m-am făcut, mă\nPat și leagăn n-am avut, mă\nRecitativ vornic: Hai ha, mă"
+        },
+        {
+          "id": "hei-hai-hop",
+          "title": "B: Hei, hai hop",
+          "details": [
+            "Bârlești, AB - Țara Moților.",
+            "Cul.: Mîrza Tr."
+          ],
+          "lyrics": "Hei-hai hop, hai hop\nHop dorule hop,\n\nCând porni a colinda,\nHop dorule hop,\nRups-a ninje și-a ploua,\nHop dorule hop\nȘi ne udă cetera\nHop dorule hop\nȘi nu mai vre a cânta\nHop dorule hop\nȘi n-om mai pute juca\nHop dorule hop\n\nHei-hai hop, hai hop\nHop dorule hop,\n\nCând fusăi pe după casă\nHop dorule hop\nDoamne dă, doară ne lasa\nHop dorule hop\nÎn casă pă după masă\nHop dorule hop\nÎn târnaț pă sub cârnați\nHop dorule hop\nPă la sticla cu jinars\nHop dorule hop\n\nHei-hai hop, hai hop\nHop dorule hop"
+        },
+        {
+          "id": "m-o-manat-maica-la-capre",
+          "title": "F: M-o mânat maica la capre",
+          "details": [
+            "Nireș, Mica, CJ. Inf.: Fuleki Ioan.",
+            "Cul. Mîrza Tr."
+          ],
+          "lyrics": "M-o mânat maica la capre,\nM-o mânat maica la capre.\nMăr lin, târ li, hop fo, ior de flori de,\nTi ti rilă,\nDai nai da,\nHop hop hop,\nȚur țur țur,\nVai vai vai\n\nDe merinde nu mi-o pusu,\nDe merinde nu mi-o pusu.\nMăr lin, târ li, hop fo, ior de flori de,\nTi ti rilă,\nDai nai da,\nHop hop hop,\nȚur țur țur,\nVai vai vai\n\nNuma bota mi-o am dusu,\nPă-n părăuaș cum mă ducu,\nM-am 'tâlnit c-on pui de lupu,\n- Bună zîua pui de lupu,\nNu mi-ai văzut caprelere,\n-Ba io, zola, le-am văzutu,\nColea, colea-n burduhăiu,\nPă costiță, tăt șotiță,\nPă răzore, tăt piciore."
         }
       ]
     },
     {
-      "id": "colind-de-drum",
-      "title": "Colind de drum / de intrare",
+      "id": "colinde-de-drum-de-intrare",
+      "title": "Colinde de drum / de intrare",
       "carols": [
         {
-          "id": "colind-de-drum-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "zicala-dobei",
+          "title": "Zîcala dobei",
+          "details": [
+            "Zîcală de drum.",
+            "Cerișor, Ținutul Pădurenilor, HD."
+          ],
+          "lyrics": "DOBAȘ: Doba, doba, săraca!\nCeilalți ficiori: Doba, doba, săraca!\n\nC-amu i-o vinit vremea!\nChiuiţi să nu durmiţi,\nŞi strîgaţi să nu furaţi,\nCă nu vă mai dau cârnaţi!\n\nDOBAȘ – chiuitură: Ui ha mă!\nCeilalți ficiori: Hai ha!\n\nSculaţi-vă ăi bogaţi,\nŞi în casă ne lăsaţi!\nC-am vinit să colindăm,\nŞi nimic nu vă luăm,\nNum-o ţâră de cârnaţ,\nLăsaţî-ne în târnaţ!\n\nLeagă nană cânile,\nC-am vinit cu dubile!\nLeagă nană căţaua,\nC-am vinit a colinda!"
+        },
+        {
+          "id": "draguleana",
+          "title": "Drăguleană",
+          "details": [
+            "Orsan Anuța 55 ani și grup de femei, 1979.",
+            "Cul. și tr. Z. Dejeu."
+          ],
+          "lyrics": "Acasă-i gazda, nu-i acasă?\nDrăguleană (*)\nAcasă-i gazda, nu-i acasă?\nUă, uă, uă că dragă mi-i\nDa țâie șî mie\nȘi nouă șî vouă\nCum să nu?\nCa șî pân-amu (**)\n\nDa de-i acasă, zî-i să iasă, (*)\nDA De-i acasă, zî-i să iasă. (**)\n\nDa de-i la jie, zî-i să vie, (*)\nDA De-i la jie, zî-i să vie. (**)\n\n*CORN\nDa de-i în codru şi-o vâna (*)\nDupă ei cine-o mâna? (**)\n\n*TALĂNGI (ușor)\nNe-om alege doi din noi (*)\nŞi-om aduce-o înapoi. (**)\n\nŞi-om aduce-o sus pă sus (*)\nDin locu-n care s-o dus. (**)\n\nSus pă sus pă lângă lună, (*)\nSus pă sus pă lângă lună (**)\n\nCu-o mână ȚÂNÂND de lună, (*)\nCu una-mpletind cunună. (**)\n\nDa cununa nu-i ași (*)\nAşa cum sunt gazdili. (**)\n\n*CORN + TALĂNGI (ușor)\nDa Dumnezău să-i ocrotească (*)\nC-or primit colinda noastră! (**)"
+        },
+        {
+          "id": "scola-scola-gazda-buna",
+          "title": "B: Scolă, scolă, gazdă bună",
+          "details": [
+            "Colind din Transilvania, fără alte informații.",
+            "Sursa youtube: canal Fabr!s."
+          ],
+          "lyrics": "Linu, linu, ucilinu,\nFlorile dalbe\nScolă, scolă, Gazdă bună!\nFlorile dalbe\nCă nu-i vremea de durmitu,\nFlorile dalbe\nCă-i vremea de-mpodobitu,\nFlorile dalbe\nCu podobe de mătasă\nFlorile dalbe\n\n*CORN:\nSă și Gazdă sînătosă,\nFlorile dalbe\nȘi pe mâne vesălosă!\nFlorile dalbe\n\n* Încep 2 dobe – până la final:\nCă ne vin și junii bunii,\nFlorile dalbe\nJunii buni a lui Crășiunii.\nFlorile dalbe\nDa în daru ce-și aduce:\nFlorile dalbe\nMâna dreaptă, crușe-adușe,\nFlorile dalbe\nȘ-ai de-a stânga busîiocu,\nFlorile dalbe\nBusîiocu fetiloru,\nFlorile dalbe\nTrandafir nevestiloru,\nFlorile dalbe\n\n*CORN:\nVoia bun-a gazdiloru!\nFlorile dalbe"
+        },
+        {
+          "id": "ia-fii-vesel-gazda-nostru",
+          "title": "B: Ia, fii vesel, gazda nostru",
+          "details": [
+            "Dealu Mare, Vălișoara, HD. Inf.: Grup bărbați (dubași).",
+            "Cul.: Briegleb A., 1978. Tr.: Șerban R. Text reconstituit."
+          ],
+          "lyrics": "Ia, fii vesel, gazda nostru,\nFlorile dalbe\nIa, fii vesel, gazda nostru.\n\nCă la cine șine vine,\nCă vin juni colindătoriu,\nNoaptea pe la cântătoriu.\n\nNoi vă zîcem să trăițî,\nÎntru mulți ani fericițî\nȘi ca pomii să-nflorițî\nȘi ca ei să-mbătrânițî!"
+        },
+        {
+          "id": "sculati-boieri-nu-durmitu",
+          "title": "Sculați, boieri, nu durmițu",
+          "details": [
+            "Rapoltel, Rapoltu Mare, HD. Inf.: Grup, 1982.",
+            ""
+          ],
+          "lyrics": "Sculați, boieri, nu durmițu\nMăru-i cu florile dalbe\n\nCă de când ați adurmitu,\nRoșu soare-o răsăritu,\nCu trei raze în trei părțu.\nUna-i raza, raza-i mare,\n\nPleacă juni la colindare,\nȘi-or plecat, și-or colindatu.\n\nCând în casă or tunatu,\nPâmîntu s-o scuturatu,\nȘi pe voi gazdă din casă,\nDumnezău să vă cinstească,\nCu podoaba Raiului,\nCu lumina soarelui!"
         }
       ]
     },
     {
       "id": "colinde-cu-nasterea",
-      "title": "Colinde cu nașterea",
+      "title": "Colinde cu Nașterea",
       "carols": [
         {
-          "id": "colinde-cu-nasterea-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "asta-i-seara-seara-mari",
+          "title": "Asta-i seară, seară mari",
+          "details": [
+            "Jupa, CS. Inf.: Beica Aurora, 13 ani.",
+            "Cul.: Alexandru T., 1936. Tr.: Pătraș A."
+          ],
+          "lyrics": "Asta-i seară, seara mari\nDomnului, Doamne\nSeara mari de Ajun\nDomnului, Doamne\nMâne-i zîua de Crăciunî\nDomnului, Doamne\nS-o născut un Domn prea bunî\nDomnului, Doamne.\n\nȘi s-o născut Domnu Sfânt,\nDomnu Sfânt pe-aiest pământ,\nPe paiele grâului,\nÎn florile fânului.\n\nNoi umblăm să colindăm\nȘi pe Domnul așteptăm,\nÎn ceast' noapte-ntunecoasă,\nPe cărări alunecoasă.\n\nCurtea-i plină cu lumină,\nCa și luna când e plină.\nAsta-i casa cea frumoasă,\nCu icoane luminoase.\n\nȘi pe voi, gazde de casă,\nDumnezău să vă cinstească,\nCu podoaba Raiului,\nCu lumina soarelui!"
+        },
+        {
+          "id": "colo-josu-mai-din-jos",
+          "title": "Colo josu, mai din jos",
+          "details": [
+            "Cerișor, HD, Inf. Vinca Cosana, 84 ani, ,,a lu' Chici\".",
+            ""
+          ],
+          "lyrics": "i, Colo josu, mai din josu\nHoi lerum, dai lerum, Domnie\nColo-n jos în prundu mării.\n\ni, Multă lume-i d-adunată,\nD-adunată-i, gomonită-i.\n\ni, Tot boieri de-așei bătrâniu\nȘî cu sfinț-îs mestăcațu.\n\ni, Șe tăt staț șî-mi gomonițu,\nȘî pă Domnu-L pomenițu?\n\ni, Poace pă Domnu nu-L șcițu?\n- Noi pă Domnu că L-om șcire,\n\ni, Noi pă Domnu vi L-om spune!\nColo susu-i, mai din susu.\n\ni, Spre ceru de răsăritu,\nFrumos Domnu S-o ivitu\n\ni, Tot în țole de bumbacu,\nCu trii ruj-în comanatu,\n\ni, Din grăice-s zugrăvice,\nCu arjinț-a coperice.\n\ni, Și-mi fiț vesăli mari boieriu,\nCa-ntr-acești mari sărbători."
+        },
+        {
+          "id": "colinda-ovidiu",
+          "title": "Colindă Ovidiu",
+          "details": [
+            "",
+            ""
+          ],
+          "lyrics": ""
         }
       ]
     },
     {
       "id": "colinde-de-gazda",
-      "title": "Colinde de gazdă",
+      "title": "Colinde de Gazdă",
       "carols": [
         {
-          "id": "colinde-de-gazda-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "si-la-aceasta-casa",
+          "title": "B: Și la-această casă",
+          "details": [
+            "Deal, Câlnic, Alba. Inf.: Grup bărbați, 1999.",
+            ""
+          ],
+          "lyrics": "Vornic: Și la-această casă,\nGrup: Și la-această masă.\nDalbă de mătasă,\nDalbă de mătasă.\n\nȘ-aaal unulea colț de masă,\nȘede mi-ș mai șed.\nCine mi-ș mai șed?\nDomnu' Dumnezău.\n\nȘ-aaal doilea colț de masă,\nȘede mi-ș mai șed.\nCine mi-ș mai șed?\nI-on, Sfânt Ion.\n\nȘ-aaal treilea colț de masă,\nȘede mi-ș mai șed.\nCine mi-ș mai șed?\nPătru, Sânt Sâmpetre.\n\nȘ-aaal patrulea colț de masă,\nȘede mi-ș mai șed.\nCine mi-ș mai șed?\nJupânu' gazdă.\n\nȘi-n mijloc de masă\nȘede mi-ș mai șed.\nCine mi-ș mai șed?\nCele trei flori sfinți:\nFloarea grîului,\nȘi cu-a vinului,\nȘi cu-a mirului.\n\n*CORN:\nNoi cântăm și colindăm\nȘi la gazde închinăm,\nÎnchinăm cu sănătate!\n\n*Încheiere (împreună):\nSă fii, gazdo, sănătoasă,\nJupâne gazdo!"
+        },
+        {
+          "id": "fericel-de-acest-domn-bun",
+          "title": "B: Fericel de-acest domn bun",
+          "details": [
+            "Oprea Cârțișoara, SB. Inf.: grup bărbați.",
+            "Cul.: Traian Cânduleț, 1973. Tr.: Alina Stan."
+          ],
+          "lyrics": "Fericel de-acest domn bunu,\nDomnului, Domnului, Doamne-o,\nCă mi-i șade-n căsi de piatră.\n\nȘi-și învață feți de-ai luiu:\nDomnului, Domnului, Doamne-o,\n-Fețî, fețîșorii mei,\n\nIa, scoate-vă-ți plugurile,\nȘi vă-ntindeți jugurile\nȘi boi negri prinde-vi-țiu,\nCâmpii dalbe ieși-vi-ți\nBrazdă neagră trage-vi-țiu,\nPe rozor de brazdă neagră.\n\nCe-o născut și ce-o crescutu?\nNăscutu-mi-o, crescutu-mi-o\nV'o doi meri și v'o doi periu,\nDa nu-s meri, nice nu-s peri,\nDa-i scara lui Dumnezeu,\nDe coboară Dumnezeu\nTot arar la zile mariu,\nȘi-n dalbele dumineci\nȘi-n sfintele bisericiu,\nCa să cânte o Leturghie,\nLeturghia și-o cântatu,\nSlavă-n cer ș-o ridicatu\n\n*Grupa care termină se adaugă și împreună grupele colindă:\nCine cruce face-și-va-ră,\nMai bine sfinți-se-va-ră!\n\nSă fii, domn bun, sănătosu,\nDinăintea lui Hristos!"
+        },
+        {
+          "id": "sara-dalb-a-lui-craciun",
+          "title": "Sara dalb-a lui Crăciun",
+          "details": [
+            "Colindă. Ulm, Hunedoara. Inf. Blaj Ana Maria, 2017.",
+            "Culegător: Ioan Bocșa, Stan Alina."
+          ],
+          "lyrics": "Sara dalb-a lui Crășiunu,\nDomnului, Doamnie!\nȘe-o șinat-o șest domn bunu.\n\nPână domnu ș-o șinatu,\nDomnului, Doamnie!\nLui Dumniezău s-o rugatu.\n\nDin șia sfântă rugășiune\nS-o făcutu-s-o lumină.\n\nLungă, groasă, vederoasă,\nC-un vârfșor de-ajunje-n șeriu,\n\nGrăi Dzău șî Dumniedzău:\n- D-asta-i sara lui Crășiunu,\n\nDe-o șinat-o șest domn bunu,\nȘe-o șinat-o șest domn bunu,\n\nȘ-oi, te, domn bun, vesăleșce\nȘ-o-nchinăm cu sănătace!"
+        },
+        {
+          "id": "ferice-ferice",
+          "title": "F: Ferice, ferice",
+          "details": [
+            "Muntele Băișorii, Băișoara, CJ.",
+            "Cul.: Tr. Inf.: Crișan Maria."
+          ],
+          "lyrics": "Ferice, ferice-i, Doamne mă\nFerice, ferice\nIar mi-ș dai corinde\nDe cine-i ferice\n\nDe-un boier bătrânu'-i, Doamne mă\nDe-un boier bătrân\nIar mi-ș dai corinde\nDe cine-i ferice\n\nLucru ce mi-ș dai-i, Doamne mă\nLucru ce mi-ș dai\nLa mijloc de Rai\nLa mijloc de Rai.\n\nLa masă galbină-i, Doamne mă\nLa masă galbină\nIar mi-ș dai corinde\nGalbină de ceară"
+        },
+        {
+          "id": "ce-te-ai-gazda-veselitu",
+          "title": "Ce te-ai, gazdă, veselitu",
+          "details": [
+            "Petrești, Burjuc, HD.",
+            "Inf.: Crăciun Trandafir, 53 ani, 1884."
+          ],
+          "lyrics": "Ce te-ai, Gazdă, veselitu\nCe te-ai, Gazdă, veselitu\nDomnului, Doamne\nDe masa ți-ai podobitu\nAșa mândră și frumoasă?\nDomnului, Doamne\n\nDa de-asupra păstă masă,\nPusuț-ai vedre cu vinu.\nDomnului, Doamne\nDa-n torțîle vedreloru,\nPusuț-ai colaci de grâu.\nDomnului, Doamne\n\n-Ștep, aștept pe Dumnezău,\nSă-l ospăț și să-l petrecu,\nDomnului, Doamne\nDe la dalbe curți de-a mele,\nPân la dalbe curți de-a lui,\nDomnului, Doamne\nPe su' poala ceriului,\nCeriului, pâmântului,\nDomnului, Doamne\n\nCăci mai mare-i bucurie,\nCând e zîua lui Crăciunu,\nDomnului, Doamne\nȘi te, gazdă, veselește,\nCăci colinda nu mai este.\nDomnului, Doamne\n\nRecitativ: Fire-ai, gazdă, sănătoasă!"
+        },
+        {
+          "id": "pa-dealu-cu-stanjinire",
+          "title": "F: Pă Dealu' cu stânjinire",
+          "details": [
+            "Mg. 2640 II/1, 1980. Cul și tr. Z. Dejeu, Ceaba.",
+            "Inf. Cornea Maria 54 ani și grup de femei."
+          ],
+          "lyrics": "Pă dealu' cu stânjinire,\nDoru' m-o d-ajuns,\nMândru şede slugarire,\nLumea me', lumea me'\n\nDa' nu ară ca unure,\nCa unu' ca Onuțure,\n\nCă-ntr-o mână, doi boi mână,\nȘi cu alta flori adună,\n\nCând odată el aude,\nTri păcurărei pă munte,\n\nUnu' era tinerel,\nŞi-l mânară toți pă el.\n\n-Micule, voinicule,\nMeri a bate uăile.\n\nPână uăile băte,\nHăi doi legea mi-o făce'\n\nÎl puşcăm, ori îl tăiem,\nOri haidați să-l spânzurăm.\n\n-Pă mine nu mă-mpuşcați,\nNice nu mă spânzurați,\nNuma' capu' mni-l tăiați;\nȘi pă mine mă-ngropați,\nÎn turişu' oilor,\nÎn jocuțu' mneilor,\n\nPă mine nu puneți lut,\nUăile să mni le-aud,\n\nFluieru' mi-l puneți cruce,\nA sufla vântu și-a zâce;\n\nUăile ăle bălăi,\nMândru m-or cânta pă văi;\n\nUaile ăle cornute,\nMândru m-or cânta pă munte."
+        },
+        {
+          "id": "a-cui-sint-aceste-curtiu",
+          "title": "A cui sînt aceste curțiu",
+          "details": [
+            "Tulcea",
+            ""
+          ],
+          "lyrics": "A cui sînt aceste curțiu\nAșa 'nalte minunate\nLe, lei, le, lei, Doamnele\n\nDar de cine-s adunate\nTot de fete și neveste\nLe, lei, le, lei, Doamnele\n\nȘi de flăcăi tinereiu'\nȘi de flăcăi tinereiu'\n\nÎn mijloc de-aceste curțio\nEste-un pat în strung lucratu\n\nDar pe pat ce-i așternutu\nPostav verde mohorâtu\n\nDar pe pat cine-i culcatu\nDoarme doamna și cu domnu\n\nDe cu seară pân' la ziuă\nIară dinspre zori de ziuă\n\nDoamna din somn s-a sculatu\nȘi din gură-a cuvântatu\n\nI-ascult' domnul, domnul meu\nI-ascult domnul, domnul meu\n\nCă ne-au nins ne-au viscolito\nCu flori dalbe ne-a-nvelito\nCu flori dalbe ne-a-nvelito\nȘi pe noi ne-a mulțumi."
         }
       ]
     },
     {
-      "id": "colinde-alte-tematici",
-      "title": "Colinde pe alte tematici",
+      "id": "alte-tematici",
+      "title": "Alte tematici",
       "carols": [
         {
-          "id": "colinde-alte-tematici-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "cununa-sfanta-domn-din-ceriu",
+          "title": "Cunună sfântă, Domn din ceriu",
+          "details": [
+            "Oprea Cârțișoara, SB. Inf.: grup bărbați.",
+            "Cul.: Traian Cânduleț, 1973. Tr.: Alina Stan."
+          ],
+          "lyrics": "Cunună sfântă, Domn din cer,\nCâmp Ierusalimului,\nEste-o dalbă mănăstire.\n\nCu-făclii galbene de ceară.\nSlujba-i mare, cine-o face?\n\nFace-o nouă popi de țară,\nȘi cu nouă dicei.\n\nDe cu sear-o vecernie,\nMiez de noapte-o Liturghie.\n\nMai la ziu-o-van-ghelie,\nEvanghelia ce-o cânta\n\nDumnezeu s-o bucurat,\nDin cuvânt și-o cuvântat.\n\nIa, Petre, aripile\nŞi te cobori cetinel.\n\nLa cea dalbă mănăstire\nŞi ia, Petre, sama bine:\n\nCine face-această slujbă\n'Ceastă slujbă, 'ceastă rugă.\n\n*Grupa care a terminat se adaugă grupei care expune și colindă împreună:\nŞ-apoi Petre să le dai:\nȘi din roada grâului.\nŞ-apoi Petre să le dai,\nŞi din vița vinului.\nŞ-apoi Petre să le dai,\nCel mai bun locşor din Rai."
+        },
+        {
+          "id": "sus-la-ghita-ghinului",
+          "title": "B: Sus la ghița ghinului",
+          "details": [
+            "Blaj, AB. Repertoriu: Grupul ,,Izvoarele''.",
+            ""
+          ],
+          "lyrics": "Sus la ghița ghinuluiu,\nSus la ghița ghinuluiu,\nLa umbra gutâiuluiu,\nLa umbra gutâiuluiu.\n\nUn' prânzăște Dumnezău, bis\nDumnezău cu Hiul Său. bis\n\nNimeri Pătru, sânt Pătru bis\nCu un cal dalb asudatu. bis\n\n*VEACĂ\n-Hai Petre cu noi la Prânzu bis\n-N-am vint Doamne să-ți prânzăscu,\nCă am vint să-ți povestescu.\nC-o intrat Iuda în Raiu, bis\nCe-o fo' bun tăt ne-o luatu,\nCe-o fo' rău tăt ne-o lăsatu.\n\n*VEACĂ\n-Nu te Petre spăimântau, bis\nC-oi lua ghiciu-ntr-o mână. bis\nȘ-oi trăzni și-oi fulgerau, bis\nIuda-n Rai s-o spăriau,\nTăte acol' țî le-o lăsau."
+        },
+        {
+          "id": "cobori-domnu-din-cer",
+          "title": "F: Coborî Domnu din cer",
+          "details": [
+            "Colindă, Ulm, Hunedoara. Inf. Blaj Minerva, 2017.",
+            "Cul.: Ioan Bocșa, Tr.: Stan Alina."
+          ],
+          "lyrics": "Coborî Domnu din șeriu,\nDomnului, Domnului, Doamne!\nȘi cu Pătru, Sfântu Pătru,\n\nP-o scară dalbă de șeară\nDomnului, Domnului, Doamne!\nSă mi-ș vadă șe-i în țară,\n\nȘe fac domnii cu iobajii,\nȘî bogății cu săracii.\n\nȘî d-acia mi să luară,\nLa mijlocu satuluiu,\n\nLa casa bogatuluiu:\n- Bună sara, gazdeloru!\n\n*Începe antifonia. Se intră suprapus pe ultimul vers, după 4 silabe.\n- Mulțam, călătoriloru!\n- Gata-i șina die șinatu?\n\n- Gata-i șina, nu-i dă voiu,\nȘî dă domni mai mari, ca noiu!\n\nDomnu tare să-ntristare\nȘî d-așia-mi cujetare\n\nLa marjinea satuluiu,\nLa casa să raculuiu:\n- Bună sara, gazdeloru!\n\n- Mulțam, călă toriloru!\n- Gata-i șina dă șinatu?\n\n- Șina-i gata-i punținea-a.\n- Șina-i gata-i punținea-a,\nHaidaț toț pe lângă ia-a.\n\n*Crește antifonia. Se intră suprapus pe ultimul vers, imediat după refren.\nDomnu tari să-mbucura-a\nDomnului, Domnului, Doamne!\nȘi lui Pătru așa-i grăia-a:\n\n- Dă-ce, Petre-n stânga mea-a,\nSpune-mi mie ce-i vedea-a!\n- Doamne, de mi-i țîne multu,\nCu zîle-oi îm bătrâni-i,\nVăd casa bogatuluiu,\nÎn văpaia foculuiu,\nÎn mijlocu Iaduluiu.\n\nDumnezău din grai grăie-e:\n- Dă-te, Petre-n dreapta me-e,\nSpune-mi mie ce-i vede-e!\n- Doamne, de mi-i țîne multu,\nCu zîle-oi întineri-i,\n\n*Împreună ambele grupe.\nVăd casa săraculuiu,\nÎn mijlocu Raiuluiu."
+        },
+        {
+          "id": "colinda-gazdele",
+          "title": "Colindă Gazdele",
+          "details": [
+            "",
+            ""
+          ],
+          "lyrics": ""
+        },
+        {
+          "id": "colo-sus-la-rasaritu",
+          "title": "Colo sus la răsăritu'",
+          "details": [
+            "Colindă religioasă, apocrifă. MS.",
+            "Repertoriu: Grupul ,,Florile dalbe''."
+          ],
+          "lyrics": "Colo sus la răsăritu'\nScolă Măriuță\nStea galbină s-o ijitu.\nScolă Măriuță, scolă\nDa nu îi o stea galbină\nScolă Măriuță\n\nCă-i o dalbă Mănăstire\nScolă Măriuță, scolă\nCu părețî de lămâie,\nȘi cu pragu' de tămâie.\n\nSlujba Sfântă șine-o cântă,\nȘepte popi, șepte dieci\nȘepte popi, șepte dieci\nPatruzăci de patrierhi.\n\nPatriarhu cel mai mic,\nClopotu l-o țângălit.\nMaica Sfântă l-o-auzît,\nJos la el s-o coborît\nPe cornu altarului,\nÎn mijlocu Raiului.\n\nȘî la oameni o grăitu,\nLa creștini de pe pământu:\n\n*VEACĂ la această strofă, fără zurgălăi.\nCin' postește posturile\nȘi ajună vinerile\n\n*PE PLIN la această strofă, se sună din zurgălăi pe ritm.\nĂla mere vesălos\nÎnaintea lui Hristos."
         }
       ]
     },
     {
-      "id": "colinde-de-june-si-petit",
-      "title": "Colinde de june și de petit",
+      "id": "colinda-de-june-si-de-petit",
+      "title": "Colindă de june și de pețit",
       "carols": [
         {
-          "id": "colinde-de-june-si-petit-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "sus-la-codrii-lu-mparatu",
+          "title": "B: Sus la codrii lu-mpăratu",
+          "details": [
+            "Colindă de june. Cerbăl, HD. Inf.: Costa Petru, 72 ani.",
+            "Cul.: Bocșa I. și Stan A. Tr.: Stan A."
+          ],
+          "lyrics": "Sus la codrii lu-mpăratu\nJunelu-i, junelu-i bunu!\nPleac-un june la-nsuratu.\n\n*CORN\nMinț-un june ca și-un câne,\nJunelu-i, junelu-i bunu!\nCă mi-ș pleacă la vânatu.\n\nBaş la vârfu munceluiu,\nLa curțîle leuluiu.\n\nLeu pă june mi-l vedere,\nȘi din grai așa grăiere:\n- Șe ce-ai june socotitu,\nDe tu la mine-ai venitu?\n\n*DOBĂ\n- Am venit să ne luptămu,\nȘi să vii să ne tăiemu!\n\nSă luară, să luptară,\nSă luptar-o zî de vară.\nZî de vară, până-n sară\nIar când fu de cătă sară,\n\n*CORN\nJune pă leu mi-l adusă,\nCum l-adusă, jos îl pusă,\nZgarda-n cap că i-o țâpară,\nJos la șăs îl așezară,\nȘine-n lume mi-l vedere,\nTătă lumea-l ferișere.\n\n- Ferican de-așeia mamă,\nȘe mai june și-o făcutu,\nȘe mai june și-o scăldatu,\nDe scoboar-un leu legatu,\nLeu legat nevătămatu,\nNumai cu lupta luptatu.\n\nȘi-o-nchinăm cu sănătace,\nPi la gazde, pi la toace.\n\nRecitativ: Și-o-nchinăm cu sănătace,\nPi la gazde, pi la toace!"
+        },
+        {
+          "id": "doamna-bucuroasa",
+          "title": "B: Doamnă bucuroasă",
+          "details": [
+            "Almașu-Săliște, HD.",
+            "Inf.: Deheleanu T. și grup bărbați, 1950."
+          ],
+          "lyrics": "Doamnă bucuroasă\nDoamnă bucuroasă\nDomnului, Doamne\nAi fată frumoasă.\n\nȘi-i vin pețitorii\nȘi-i vin pețitorii\nDomnului, Doamne\nTri din tri laturii.\n\nUnul mi s-abate,\nDălbuț păcurariu.\n\nUnul mi s-abate,\nTrifaș d-ungurașu.\n\nUnul mi s-abate,\nFicior de-mpăratu.\n\nDrag tăicuț de-a ei,\nDin graiuri grăiare:\n-Din cei să-ți alegi\nPe care-l iubești?\n\nCocon de-mpăratu\nĂla mi-l iubescu.\n\nȘi te veselește,\nCea fiică frumoasă.\nCă noi ț-o-nchinămu-n\nDalba-i sănătate."
         }
       ]
     },
     {
-      "id": "colinde-de-multumire",
-      "title": "Colinde de mulțumire și colinda ușii",
+      "id": "joc",
+      "title": "Joc",
       "carols": [
         {
-          "id": "colinde-de-multumire-1",
-          "title": "Titlu colindă (exemplu)",
-          "details": ["Rândul 1 de detalii despre colindă", "Rândul 2 de detalii despre colindă"],
-          "lyrics": "Prima strofă...\n\nA doua strofă..."
+          "id": "ia-stati-frati-cei-mai-frati",
+          "title": "B: Ia stați frațî, cei mai frațî",
+          "details": [
+            "Roșia de Secaș, Alba - Țara Secașelor. Mulțămită.",
+            "Cul.: Ioan Popa. Inf.: Ana Dendiu."
+          ],
+          "lyrics": "Ia stațî frațî, cei mai frațî,\nLerului lerui\nȘi bini sama să luați\nCu ce dar ne-o dăruit!"
+        }
+      ]
+    },
+    {
+      "id": "alduitul-darurilor",
+      "title": "Alduitul darurilor",
+      "carols": []
+    },
+    {
+      "id": "multamita-si-colinda-usii",
+      "title": "Mulțămita și colinda ușii",
+      "carols": [
+        {
+          "id": "multamim-la-gazd-a-nostru",
+          "title": "B: Mulțămim la gazd-a nostru",
+          "details": [
+            "Mulțămită.",
+            ""
+          ],
+          "lyrics": "Mulțumim la gazd-a nostru\nRefren: Gazdă bună\nMulțumim la gazd-a nostru\n\nCă ne-o găzdălit frumosu\nCu colaci și cu răchie\nȘi cu mare omenie.\nRămâi gazdă sănătoasă\nNoi plecăm la altă casă\nȘi la câți or fi pi-acile\nNoi la toți le-om mulțumire!"
+        },
+        {
+          "id": "sara-buna-gazda-buna",
+          "title": "Sara bună, gazdă bună",
+          "details": [
+            "Boșorod, HD. Inf.: grup. Cul. în 1996.",
+            ""
+          ],
+          "lyrics": "Sara bună, gazdă bună,\nGăzduță drăguță,\nSă faci bine, să ne ierțî,\nGăzduță drăguță.\n\nPentru câte ți-am greșit,\nPentru câte, pentru toate.\n\nUșile ți le-am deschis,\nPăreții ți i-am proptit,\nPodelele-am bubuit,\nFereștile le-am trântit.\n\nCând cocoșu și-o cântare\nȘi noi, gazde, și-om plecare.\n\nSă faci bine să ne ierțî,\nPentru câte, pentru toate,\n\nRecitat: Și-ai fi gazdă sănătoasă!"
+        },
+        {
+          "id": "ramai-gazda-vesal-bunu",
+          "title": "Rămâi, gazdă, vesăl bunu",
+          "details": [
+            "Colindă de ieșire. Hotar. Țețchea, BH. Inf.: Chirilă Crăciun, 59 + grup bărbați.",
+            "Cul.: Briegleb A., Șeulean I., 1979. Tr. Stan A."
+          ],
+          "lyrics": "Rămâi, gazdă, vesăl bunu\nRămâi, gazdă, vesăl bunu – pe bis băieții strigă\nRefren: Hai la la lai la\nHai la la lai la\nHai la la lai la lai lai la\nHoi la hoi la hoi la la la la la\nHoi la hoi la hoi la la la la la\n\n*Corn: Ca și zîua lui Crăciunu\nCa și zîua lui Crăciunu – pe bis băieții strigă\nRefren: Ai la la la la\nAi la la la la\nAi la la la la la la la\nHoi la hoi la hoi la la la la la\nHoi la hoi la hoi la la la la la\n\nRecitat: La mulți ani! Sărbători fericite!\nStrigătură: La mulți ani cu sănătate! – o dată ce începe HOI LA"
         }
       ]
     }
