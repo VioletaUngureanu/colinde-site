@@ -5,7 +5,11 @@ import Stripe from "stripe";
 export const prerender = false;
 
 export async function POST({ request }) {
-  const secretKey = import.meta.env.STRIPE_SECRET_KEY;
+  // On Netlify the env var is injected at runtime into process.env. Astro's
+  // import.meta.env only carries build-time vars, so read process.env first
+  // and fall back to import.meta.env for local `astro dev`.
+  const secretKey =
+    process.env.STRIPE_SECRET_KEY || import.meta.env.STRIPE_SECRET_KEY;
   if (!secretKey) {
     return json({ error: "Stripe nu este configurat (lipsește cheia)." }, 500);
   }
@@ -25,7 +29,10 @@ export async function POST({ request }) {
 
   const stripe = new Stripe(secretKey);
   const origin =
-    request.headers.get("origin") || import.meta.env.SITE_URL || "";
+    request.headers.get("origin") ||
+    process.env.SITE_URL ||
+    import.meta.env.SITE_URL ||
+    "";
 
   try {
     const session = await stripe.checkout.sessions.create({
