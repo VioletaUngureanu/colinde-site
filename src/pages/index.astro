@@ -114,6 +114,7 @@ function stanzasOf(lyrics) {
     <section class="finale">
       <h2 class="finale-msg">Sărbători fericite!</h2>
       <a class="btn" href="/doneaza">Donează!</a>
+      <p class="feedback-link"><a href="/parere">Spune-ne părerea ta →</a></p>
     </section>
   </main>
 </Layout>
@@ -195,6 +196,12 @@ function stanzasOf(lyrics) {
     text-align: center;
     padding: 60px 20px 100px;
   }
+  .feedback-link {
+    margin-top: 22px;
+    font-size: 1rem;
+  }
+  .feedback-link a { color: var(--muted); }
+  .feedback-link a:hover { color: var(--accent); }
   .finale-msg {
     font-size: 2rem;
     color: var(--accent);

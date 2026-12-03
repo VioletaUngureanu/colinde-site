@@ -1,0 +1,20 @@
+<!doctype html>
+<!--
+  Netlify Forms detection file.
+  Netlify scans static HTML at build time to register forms. Astro pages are
+  not always picked up reliably, so this plain static file guarantees the
+  "feedback" form (and its fields) is registered. It is not linked anywhere
+  and users never see it; the real, themed form lives at /parere.
+-->
+<html lang="ro">
+  <head><meta charset="utf-8" /><title>Forms</title></head>
+  <body>
+    <form name="feedback" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="feedback" />
+      <input name="bot-field" />
+      <input type="text" name="nume" />
+      <input type="number" name="varsta" />
+      <textarea name="mesaj"></textarea>
+    </form>
+  </body>
+</html>

@@ -137,17 +137,27 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         text-shadow: none;
       }
       .icon-btn:active { background: var(--surface); }
+      /* Brand text is hidden over the hero (the poster already shows the title)
+         and fades in once the bar turns solid on scroll. */
       .topbar .brand {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        padding: 0 8px;
         font-weight: 700;
-        font-size: 0.95rem;
-        color: #fff;
-        letter-spacing: 0.02em;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
-        transition: color 0.3s ease, text-shadow 0.3s ease;
-      }
-      .topbar.scrolled .brand {
+        font-size: 0.82rem;
+        line-height: 1.15;
         color: var(--accent);
-        text-shadow: none;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .topbar.scrolled .brand { opacity: 1; }
+      @media (min-width: 480px) {
+        .topbar .brand { font-size: 0.95rem; }
       }
 
       /* ---- Drawer system ---- */
@@ -265,7 +275,7 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
     <!-- Top bar: always visible -->
     <div class="topbar" id="topbar">
       <button class="icon-btn" id="burger" aria-label="Meniu" aria-expanded="false">☰</button>
-      <span class="brand">Colinde Vechi</span>
+      <span class="brand">Concert de Colinde Vechi – Liga Studenților din Cluj</span>
       <button class="icon-btn" id="theme-toggle" aria-label="Schimbă tema">
         <span id="theme-icon">🌙</span>
       </button>
