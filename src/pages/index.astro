@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Motif from "../components/Motif.astro";
 import { categories } from "../data/repertoriu-helper.js";
 
 // Refrain/chorus lines are rendered in italics. True colind refrains are the
@@ -71,11 +72,15 @@ function stanzasOf(lyrics) {
       categories.map((cat) => {
         return (
           <section class="category" id={`cat-${cat.id}`}>
-            <h2 class="category-title">{cat.title}</h2>
+            <div class="category-banner reveal">
+              <Motif />
+              <h2 class="category-title">{cat.title}</h2>
+              <Motif />
+            </div>
 
             <div class="category-body">
               {cat.carols.map((carol) => (
-                <article class="carol" id={carol.id}>
+                <article class="carol reveal" id={carol.id}>
                   <h3 class="carol-title">{carol.title}</h3>
                   {carol.details.filter((line) => line.trim() !== "").length > 0 && (
                     <div class="carol-details">
@@ -111,9 +116,10 @@ function stanzasOf(lyrics) {
     }
 
     <!-- ================= FINAL ================= -->
-    <section class="finale">
+    <section class="finale reveal">
+      <Motif />
       <h2 class="finale-msg">Sărbători fericite!</h2>
-      <a class="btn" href="/doneaza">Donează!</a>
+      <a class="btn finale-btn" href="/doneaza">Donează!</a>
     </section>
   </main>
 </Layout>
@@ -150,60 +156,142 @@ function stanzasOf(lyrics) {
 
   /* ---------- REPERTOIRE ---------- */
   .repertoire {
-    max-width: 680px;
+    max-width: 700px;
     margin: 0 auto;
-    padding: 72px 20px 0;
+    padding: 24px 16px 0;
   }
-  .category { margin-bottom: 8px; position: relative; }
+  .category { margin-bottom: 28px; position: relative; }
+
+  /* Section banner: red block with the folk motif above and below the title,
+     echoing the poster's embroidered bands. */
+  .category-banner {
+    margin: 48px 0 28px;
+    background: var(--red);
+    border-radius: 14px;
+    padding: 12px 18px 14px;
+    box-shadow: var(--card-shadow);
+    color: var(--gold);
+  }
+  .category-banner .motif { opacity: 0.9; }
   .category-title {
-    font-size: 1.1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.15;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--accent);
-    border-bottom: 3px solid var(--accent-2);
-    padding-bottom: 8px;
-    margin: 40px 0 24px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-align: center;
+    margin: 8px 0;
   }
 
-  .carol { margin-bottom: 40px; }
-  .carol-title {
-    font-size: 1.6rem;
-    margin: 0 0 6px;
-    color: var(--text);
+  /* Carol card: warm surface, gold left accent, red display title. */
+  .carol {
+    margin-bottom: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-2);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--card-shadow);
   }
-  .carol-details { margin: 0 0 16px; }
+  .carol-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--accent);
+  }
+  .carol-details {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+  }
   .carol-detail {
     margin: 0;
     color: var(--muted);
     font-style: italic;
-    font-size: 0.95rem;
-    line-height: 1.4;
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
-  .carol-lyrics { font-size: 1.15rem; }
+  .carol-lyrics { font-size: 1.18rem; line-height: 1.7; }
   .stanza { margin: 0 0 1.3rem; }
-  /* Chorus / refrain lines: italic so they read as distinct from the verses. */
-  .chorus { font-style: italic; opacity: 0.82; }
+  .stanza:last-child { margin-bottom: 0; }
+  /* Chorus / refrain lines: italic + gold-ish tint so they read as distinct. */
+  .chorus {
+    font-style: italic;
+    color: var(--accent-2);
+    opacity: 0.95;
+  }
   .carol-tbd {
     color: var(--muted);
     font-style: italic;
-    font-family: system-ui, sans-serif;
     font-size: 0.95rem;
   }
 
   /* ---------- FINALE ---------- */
   .finale {
     text-align: center;
-    padding: 60px 20px 100px;
+    padding: 50px 20px 110px;
+    color: var(--accent-2);
   }
+  .finale .motif { max-width: 220px; margin: 0 auto 24px; opacity: 0.85; }
   .finale-msg {
-    font-size: 2rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 2.1rem;
     color: var(--accent);
-    margin-bottom: 28px;
+    margin: 0 0 28px;
+  }
+
+  /* ---------- SCROLL-IN REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
   }
 
   @media (min-width: 768px) {
-    .carol-title { font-size: 1.9rem; }
-    .finale-msg { font-size: 2.6rem; }
+    .category-title { font-size: 1.7rem; }
+    .carol-title { font-size: 1.8rem; }
+    .finale-msg { font-size: 2.8rem; }
   }
 </style>
+
+<script is:inline>
+  // Soft scroll-in: reveal cards/banners as they enter the viewport.
+  (function () {
+    const reduce =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const els = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("in"));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    els.forEach((el) => io.observe(el));
+  })();
+</script>
 

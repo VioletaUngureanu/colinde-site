@@ -12,6 +12,16 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
     <meta name="theme-color" content="#ee3124" />
     <title>{title}</title>
 
+    <!-- Poster-style type: a punchy condensed display face for titles
+         (Oswald) and a warm, readable serif for lyrics (Fraunces).
+         Both cover Romanian diacritics. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Set the theme before paint to avoid a flash of the wrong theme.
          Priority: saved choice -> OS preference. -->
     <script is:inline>
@@ -35,40 +45,46 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         --red: #ee3124;
         --red-deep: #c2231a;
         --gold: #ffd400;
-        --gold-deep: #f0b800;
+        --gold-deep: #e8b400;
         --ink: #141414;
 
-        /* Light theme (default) */
-        --bg: #ffffff;
-        --surface: #fff8f0;
-        --text: #1a1a1a;
-        --muted: #6b6b6b;
+        --font-display: "Oswald", system-ui, sans-serif;
+        --font-body: "Fraunces", Georgia, "Times New Roman", serif;
+
+        /* Light theme (default): warm cream parchment, not flat white. */
+        --bg: #fbf3e4;
+        --bg-2: #f5e8d0;
+        --surface: #fffaf1;
+        --text: #2a1a12;
+        --muted: #8a6f5c;
         --accent: var(--red);
         --accent-2: var(--gold-deep);
-        --border: #f0ddc9;
-        --snow: #ffffff;
+        --border: #e7d4b6;
         --hills: var(--bg); /* bottom hills match the page background */
-        --header-bg: rgba(255, 255, 255, 0.92);
+        --header-bg: rgba(251, 243, 228, 0.92);
+        --card-shadow: 0 6px 20px rgba(120, 70, 30, 0.08);
       }
 
       [data-theme="dark"] {
-        --bg: #0b0b0d;
-        --surface: #16151a;
-        --text: #f3efe9;
-        --muted: #9a938a;
-        --accent: #ff5a46;
+        /* Deep warm near-black, like the poster fading into night. */
+        --bg: #1a0f0c;
+        --bg-2: #22120d;
+        --surface: #271712;
+        --text: #f6ecdd;
+        --muted: #b9a088;
+        --accent: #ff6a52;
         --accent-2: var(--gold);
-        --border: #2a2730;
-        --snow: #f5f5f7;
+        --border: #3b241b;
         --hills: var(--bg); /* bottom hills match the page background */
-        --header-bg: rgba(11, 11, 13, 0.9);
+        --header-bg: rgba(26, 15, 12, 0.92);
+        --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
       }
 
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
-        font-family: "Georgia", "Times New Roman", serif;
+        font-family: var(--font-body);
         background: var(--bg);
         color: var(--text);
         line-height: 1.6;
@@ -89,7 +105,8 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         user-select: text;
       }
       h1, h2, h3, .display {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-family: var(--font-display);
+        letter-spacing: 0.01em;
       }
       a { color: var(--accent); }
 
@@ -138,10 +155,12 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
       }
       .icon-btn:active { background: var(--surface); }
       .topbar .brand {
+        font-family: var(--font-display);
         font-weight: 700;
-        font-size: 0.95rem;
+        font-size: 1.15rem;
+        text-transform: uppercase;
         color: #fff;
-        letter-spacing: 0.02em;
+        letter-spacing: 0.06em;
         text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
         transition: color 0.3s ease, text-shadow 0.3s ease;
       }
@@ -184,20 +203,28 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         align-items: center;
         justify-content: space-between;
         padding: 14px 16px;
-        border-bottom: 1px solid var(--border);
         position: sticky;
         top: 0;
-        background: var(--bg);
+        background: var(--red);
+        color: #fff;
       }
+      .drawer-header .icon-btn,
+      .drawer-header .back { color: #fff; text-shadow: none; }
       .drawer-header .back {
         background: none;
         border: none;
-        color: var(--accent);
         font-size: 1rem;
         cursor: pointer;
         padding: 6px;
+        font-family: var(--font-body);
       }
-      .drawer-title { font-weight: 700; }
+      .drawer-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 1.1rem;
+      }
       .drawer-list { list-style: none; margin: 0; padding: 8px 0; }
       .drawer-list > li > a,
       .drawer-list > li > button {
@@ -219,12 +246,13 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
       .drawer-list > li > a:active,
       .drawer-list > li > button:active { background: var(--surface); }
       .drawer-cat {
-        padding: 14px 18px 6px;
-        font-weight: 700;
+        padding: 16px 18px 6px;
+        font-family: var(--font-display);
+        font-weight: 600;
         color: var(--accent);
         text-transform: uppercase;
-        font-size: 0.78rem;
-        letter-spacing: 0.06em;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
       }
       .drawer-song {
         display: block;
@@ -243,17 +271,21 @@ const { title = "Concert de Colinde Vechi" } = Astro.props;
         display: inline-block;
         background: var(--accent);
         color: #fff;
-        font-weight: 700;
-        padding: 0.85rem 1.6rem;
+        font-family: var(--font-display);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.9rem 2rem;
         border-radius: 999px;
-        border: none;
+        border: 2px solid transparent;
         cursor: pointer;
-        font-size: 1.05rem;
-        font-family: system-ui, sans-serif;
+        font-size: 1.1rem;
         text-decoration: none;
-        box-shadow: 0 4px 14px rgba(238, 49, 36, 0.3);
+        box-shadow: 0 6px 18px rgba(238, 49, 36, 0.35);
+        transition: background 0.2s ease, transform 0.1s ease;
       }
       .btn:hover { background: var(--red-deep); }
+      .btn:active { transform: translateY(1px); }
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
