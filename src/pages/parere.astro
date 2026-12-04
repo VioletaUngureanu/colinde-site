@@ -20,6 +20,7 @@ export const prerender = true;
          - the hidden "form-name" field is required for the POST to be captured
          - "bot-field" is a honeypot to catch spam bots -->
     <form
+      id="feedback-form"
       name="feedback"
       method="POST"
       data-netlify="true"
@@ -49,12 +50,50 @@ export const prerender = true;
       <label class="field-label" for="mesaj">Mesaj <span class="req">*</span></label>
       <textarea id="mesaj" name="mesaj" rows="5" required></textarea>
 
-      <button type="submit" class="btn feedback-btn">Trimite</button>
+      <button type="submit" class="btn feedback-btn" id="feedback-submit">Trimite</button>
+      <p id="feedback-error" class="form-error"></p>
     </form>
 
     <p class="back"><a href="/">← Înapoi la colinde</a></p>
   </main>
 </Layout>
+
+<script is:inline>
+  // Submit the feedback form via fetch so success/failure is handled reliably,
+  // independent of Netlify's redirect behavior. Netlify captures any POST whose
+  // body is URL-encoded and includes form-name=feedback; we post to the site
+  // root (always accepted) and then go to the success page on 200.
+  (function () {
+    const form = document.getElementById("feedback-form");
+    const btn = document.getElementById("feedback-submit");
+    const err = document.getElementById("feedback-error");
+    if (!form) return;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Se trimite...";
+      try {
+        const data = new FormData(form);
+        const body = new URLSearchParams(data).toString();
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        if (!res.ok) throw new Error("Eroare " + res.status);
+        window.location.href = "/parere-trimis";
+      } catch (e2) {
+        err.textContent =
+          "Nu am putut trimite mesajul. Te rugăm încearcă din nou.";
+        err.style.display = "block";
+        btn.disabled = false;
+        btn.textContent = "Trimite";
+      }
+    });
+  })();
+</script>
 
 <style>
   .feedback-page {
@@ -107,6 +146,13 @@ export const prerender = true;
   }
 
   .feedback-btn { width: 100%; padding: 1rem; margin-top: 1.5rem; }
+  .form-error {
+    display: none;
+    margin-top: 1rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-align: center;
+  }
 
   /* Honeypot: hidden from real users, bots may fill it. */
   .hidden-field { display: none; }
