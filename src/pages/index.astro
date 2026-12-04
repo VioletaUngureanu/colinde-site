@@ -29,13 +29,22 @@ function markChorus(allLyrics) {
   };
 }
 
+// Strip the detection-only prefix ("R:" / "Refren:") so it marks a chorus line
+// without being shown to the reader.
+function displayText(line) {
+  return line.replace(/^\s*(?:r:|refren\s*:?)\s*/i, "");
+}
+
 // Split lyrics into stanzas (blank-line separated), each a list of marked lines.
+// Each line carries its chorus flag and the cleaned text actually shown.
 function stanzasOf(lyrics) {
   const isChorus = markChorus(lyrics);
   return lyrics
     .split(/\n\s*\n/)
     .map((stanza) =>
-      stanza.split("\n").map((text) => ({ text, chorus: isChorus(text) }))
+      stanza
+        .split("\n")
+        .map((raw) => ({ text: displayText(raw), chorus: isChorus(raw) }))
     );
 }
 ---
