@@ -55,7 +55,21 @@ export async function POST({ request }) {
     return json({ url: session.url }, 200);
   } catch (err) {
     console.error("Stripe error:", err);
-    return json({ error: "Nu am putut iniția plata." }, 500);
+    // TEMP DEBUG: surface the real Stripe reason to the client so we can
+    // diagnose setup issues (key mode, permissions, currency, activation).
+    // Revert to a generic message once payments work.
+    return json(
+      {
+        error: "Nu am putut iniția plata.",
+        debug: {
+          type: err?.type,
+          code: err?.code,
+          message: err?.message,
+          keyPrefix: secretKey ? secretKey.slice(0, 7) : null,
+        },
+      },
+      500
+    );
   }
 }
 
