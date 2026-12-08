@@ -2,31 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import { categories } from "../data/repertoriu-helper.js";
 
-// Refrain/chorus lines are rendered in italics. True colind refrains are the
-// short recurring interjections (e.g. "Florile dalbe", "Domnului, Doamne",
-// "Hop dorule hop") and explicit markers (R:, Refren:, Recitativ:). A verse
-// line that merely happens to be sung twice is NOT a refrain, so repetition
-// alone isn't enough — we require a line to recur 3+ times (how a refrain
-// behaves, interleaved between verses) OR carry an explicit marker.
-function markChorus(allLyrics) {
-  // Count occurrences across the WHOLE carol, not per-stanza, so interleaved
-  // refrains are counted correctly.
-  const counts = new Map();
-  for (const l of allLyrics.split("\n")) {
-    const key = l.trim().toLowerCase().replace(/\s+/g, " ");
-    if (key) counts.set(key, (counts.get(key) || 0) + 1);
-  }
-  return function (line) {
-    const trimmed = line.trim();
-    const key = trimmed.toLowerCase().replace(/\s+/g, " ");
-    const isMarker =
-      /^r:/i.test(trimmed) ||
-      /^refren\b/i.test(trimmed) ||
-      /^recitativ\b/i.test(trimmed) ||
-      /^strig[ăa]tur[ăa]\b/i.test(trimmed);
-    const recurs = key && counts.get(key) >= 3;
-    return Boolean(isMarker || recurs);
-  };
+// A line is a chorus/refrain ONLY if it is explicitly marked with "R:" (or
+// "Refren:") in the data. No heuristics — the marker is the single source of
+// truth. Chorus lines render in italics with the marker hidden.
+function isChorusLine(line) {
+  return /^\s*(?:r:|refren\s*:?)/i.test(line);
 }
 
 // Strip the detection-only prefix ("R:" / "Refren:") so it marks a chorus line
@@ -38,13 +18,12 @@ function displayText(line) {
 // Split lyrics into stanzas (blank-line separated), each a list of marked lines.
 // Each line carries its chorus flag and the cleaned text actually shown.
 function stanzasOf(lyrics) {
-  const isChorus = markChorus(lyrics);
   return lyrics
     .split(/\n\s*\n/)
     .map((stanza) =>
       stanza
         .split("\n")
-        .map((raw) => ({ text: displayText(raw), chorus: isChorus(raw) }))
+        .map((raw) => ({ text: displayText(raw), chorus: isChorusLine(raw) }))
     );
 }
 ---
