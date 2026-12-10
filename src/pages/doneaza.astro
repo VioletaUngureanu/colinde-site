@@ -1,0 +1,212 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Suggested amounts in RON (lei). Edit freely.
+const suggested = [25, 50, 100, 200];
+const currency = "lei";
+---
+
+<Layout title="Donează — Colinde Vechi">
+  <main class="donate-page">
+    <h1>Susține organizația</h1>
+    <p class="intro">
+      Alege o sumă sugerată sau introdu propria sumă. Plata se face securizat
+      prin Stripe — datele cardului nu trec prin acest site.
+    </p>
+
+    <form id="donate-form">
+      <div class="chips">
+        {
+          suggested.map((amt) => (
+            <button type="button" class="amount-chip" data-amount={amt}>
+              {amt} {currency}
+            </button>
+          ))
+        }
+      </div>
+
+      <label class="field-label" for="custom-amount">Sau introdu o sumă:</label>
+      <div class="custom-row">
+        <input
+          id="custom-amount"
+          type="number"
+          min="1"
+          step="1"
+          inputmode="numeric"
+          placeholder="ex. 75"
+        />
+        <span class="cur">{currency}</span>
+      </div>
+
+      <button type="submit" class="btn donate-btn" id="donate-btn">Donează</button>
+      <p id="error" class="error"></p>
+    </form>
+
+    <p class="thanks">Mulțumim mult pentru susținere ❤️</p>
+
+    <div class="logo-slot">
+      <img class="logo" src="/images/logo.png" alt="Liga Studenților din Cluj" />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .donate-page {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 80px 20px 40px;
+    text-align: center;
+  }
+  h1 {
+    color: var(--accent);
+    font-size: 1.9rem;
+    margin-bottom: 0.5rem;
+  }
+  .intro { color: var(--muted); margin-bottom: 2rem; }
+
+  form { text-align: left; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .amount-chip {
+    flex: 1;
+    min-width: 90px;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: system-ui, sans-serif;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .amount-chip.selected {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+  }
+  .custom-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .custom-row input {
+    flex: 1;
+    padding: 0.9rem 1rem;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+  }
+  .custom-row input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .cur { color: var(--muted); font-weight: 600; }
+
+  .donate-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+  .error {
+    color: var(--accent);
+    margin-top: 1rem;
+    display: none;
+    font-weight: 600;
+  }
+
+  .thanks {
+    margin-top: 2.5rem;
+    color: var(--accent-2);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .logo-slot {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+  }
+  .logo {
+    width: auto;
+    height: 56px;
+    max-width: 70%;
+    object-fit: contain;
+    opacity: 0.95;
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll(".amount-chip");
+  const custom = document.getElementById("custom-amount");
+  const form = document.getElementById("donate-form");
+  const btn = document.getElementById("donate-btn");
+  const error = document.getElementById("error");
+  let selected = null;
+
+  function clearChips() {
+    chips.forEach((c) => c.classList.remove("selected"));
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      clearChips();
+      chip.classList.add("selected");
+      selected = Number(chip.dataset.amount);
+      custom.value = "";
+    });
+  });
+
+  custom.addEventListener("input", () => {
+    clearChips();
+    selected = null;
+  });
+
+  function showError(msg) {
+    error.textContent = msg;
+    error.style.display = "block";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.style.display = "none";
+
+    const amount = selected ?? Number(custom.value);
+    if (!amount || amount < 1) {
+      showError("Te rugăm alege sau introdu o sumă validă.");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Se încarcă...";
+
+    try {
+      const res = await fetch("/api/create-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Eroare la plată.");
+      window.location.href = data.url;
+    } catch (err) {
+      showError(err.message);
+      btn.disabled = false;
+      btn.textContent = "Donează";
+    }
+  });
+</script>

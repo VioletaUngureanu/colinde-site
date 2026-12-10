@@ -1,0 +1,459 @@
+---
+import { categories } from "../data/repertoriu-helper.js";
+
+const { title = "Concert de Colinde Vechi" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ee3124" />
+    <title>{title}</title>
+
+    <!-- Set the theme before paint to avoid a flash of the wrong theme.
+         Priority: saved choice -> OS preference. -->
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved || (prefersDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
+    <style is:global>
+      /* ---- Palette sampled from the concert poster ---- */
+      :root {
+        --red: #ee3124;
+        --red-deep: #c2231a;
+        --gold: #ffd400;
+        --gold-deep: #f0b800;
+        --ink: #141414;
+
+        /* Light theme (default) */
+        --bg: #ffffff;
+        --surface: #fff8f0;
+        --text: #1a1a1a;
+        --muted: #6b6b6b;
+        --accent: var(--red);
+        --accent-2: var(--gold-deep);
+        --border: #f0ddc9;
+        --snow: #ffffff;
+        --hills: var(--bg); /* bottom hills match the page background */
+        --header-bg: rgba(255, 255, 255, 0.92);
+      }
+
+      [data-theme="dark"] {
+        --bg: #0b0b0d;
+        --surface: #16151a;
+        --text: #f3efe9;
+        --muted: #9a938a;
+        --accent: #ff5a46;
+        --accent-2: var(--gold);
+        --border: #2a2730;
+        --snow: #f5f5f7;
+        --hills: var(--bg); /* bottom hills match the page background */
+        --header-bg: rgba(11, 11, 13, 0.9);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Georgia", "Times New Roman", serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.4s ease, color 0.4s ease;
+        /* Discourage selecting/copying the lyrics. Note: this only stops
+           casual copying; the text is still in the public page source. */
+        -webkit-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none; /* no long-press copy menu on iOS */
+      }
+      /* Keep form fields usable (typing/editing the donation amount). */
+      input,
+      textarea {
+        -webkit-user-select: text;
+        -ms-user-select: text;
+        user-select: text;
+      }
+      h1, h2, h3, .display {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      a { color: var(--accent); }
+
+      /* ---- Fixed top bar with burger + theme toggle ----
+         Over the hero it is transparent (controls float on the poster so the
+         image is never covered). Once scrolled past the hero it gains its
+         solid blurred background. */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        background: transparent;
+        border-bottom: 1px solid transparent;
+        z-index: 100;
+        transition: background-color 0.3s ease, border-color 0.3s ease;
+      }
+      .topbar.scrolled {
+        background: var(--header-bg);
+        backdrop-filter: blur(8px);
+        border-bottom-color: var(--border);
+      }
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        border-radius: 10px;
+        font-size: 1.4rem;
+        /* Shadow so the icons stay legible over the bright poster. */
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+        transition: color 0.3s ease, text-shadow 0.3s ease;
+      }
+      .topbar.scrolled .icon-btn {
+        color: var(--text);
+        text-shadow: none;
+      }
+      .icon-btn:active { background: var(--surface); }
+      /* Brand text is hidden over the hero (the poster already shows the title)
+         and fades in once the bar turns solid on scroll. */
+      .topbar .brand {
+        flex: 1;
+        min-width: 0;
+        text-align: center;
+        padding: 0 8px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .topbar.scrolled .brand { opacity: 1; }
+      @media (min-width: 480px) {
+        .topbar .brand { font-size: 0.95rem; }
+      }
+
+      /* ---- Drawer system ---- */
+      .scrim {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 150;
+      }
+      .scrim.open { opacity: 1; pointer-events: auto; }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(86vw, 360px);
+        background: var(--bg);
+        border-right: 1px solid var(--border);
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+        z-index: 200;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+      }
+      .drawer-header .back {
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 6px;
+      }
+      .drawer-title { font-weight: 700; }
+      .drawer-list { list-style: none; margin: 0; padding: 8px 0; }
+      .drawer-list > li > a,
+      .drawer-list > li > button {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 14px 18px;
+        font-size: 1.05rem;
+        color: var(--text);
+        background: none;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+      }
+      .drawer-list > li > a:active,
+      .drawer-list > li > button:active { background: var(--surface); }
+      .drawer-cat {
+        padding: 14px 18px 6px;
+        font-weight: 700;
+        color: var(--accent);
+        text-transform: uppercase;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+      }
+      .drawer-song {
+        display: block;
+        padding: 10px 18px 10px 30px;
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .drawer-song:active { background: var(--surface); }
+
+      /* Social links pinned to the bottom of the main drawer */
+      .drawer-social {
+        margin-top: auto;
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid var(--border);
+      }
+      .social {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        color: var(--muted);
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+      .social:hover { color: var(--accent); background: var(--surface); }
+
+      /* Hide the sub-drawer until opened */
+      #drawer-colinde { transform: translateX(-100%); }
+      #drawer-colinde.open { transform: translateX(0); }
+
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        padding: 0.85rem 1.6rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-size: 1.05rem;
+        font-family: system-ui, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 4px 14px rgba(238, 49, 36, 0.3);
+      }
+      .btn:hover { background: var(--red-deep); }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top bar: always visible -->
+    <div class="topbar" id="topbar">
+      <button class="icon-btn" id="burger" aria-label="Meniu" aria-expanded="false">☰</button>
+      <span class="brand">Concert de Colinde Vechi – Liga Studenților din Cluj</span>
+      <button class="icon-btn" id="theme-toggle" aria-label="Schimbă tema">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+
+    <!-- Scrim behind drawers -->
+    <div class="scrim" id="scrim"></div>
+
+    <!-- Main menu drawer -->
+    <aside class="drawer" id="drawer-main" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="drawer-title">Meniu</span>
+        <button class="icon-btn" id="close-main" aria-label="Închide">✕</button>
+      </div>
+      <ul class="drawer-list">
+        <li><button id="open-colinde">Colinde <span>›</span></button></li>
+        <li><a href="/doneaza">Donează</a></li>
+        <li><a href="/parere">Părere</a></li>
+      </ul>
+
+      <!-- Social links, pinned to the bottom of the drawer -->
+      <div class="drawer-social">
+        <a
+          class="social"
+          href="https://www.facebook.com/LigaCluj"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/>
+          </svg>
+        </a>
+        <a
+          class="social"
+          href="https://www.instagram.com/ligastudentilorcluj/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.73 3.73 0 0 1-1.38-.9 3.73 3.73 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 1.95c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.61-.07 4.76s.01 3.52.07 4.76c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.61.07-4.76s-.01-3.52-.07-4.76c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.61-.07-4.76-.07Zm0 3.32a4.57 4.57 0 1 1 0 9.14 4.57 4.57 0 0 1 0-9.14Zm0 7.54a2.97 2.97 0 1 0 0-5.94 2.97 2.97 0 0 0 0 5.94Zm5.82-7.74a1.07 1.07 0 1 1-2.14 0 1.07 1.07 0 0 1 2.14 0Z"/>
+          </svg>
+        </a>
+        <a
+          class="social"
+          href="https://youtube.com/@ligastudentilordincluj4159"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M23.5 6.5a3.02 3.02 0 0 0-2.12-2.14C19.5 3.86 12 3.86 12 3.86s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.5C0 8.38 0 12 0 12s0 3.62.5 5.5a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.62 24 12 24 12s0-3.62-.5-5.5ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/>
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Colinde sub-drawer: categories + songs -->
+    <aside class="drawer" id="drawer-colinde" aria-hidden="true">
+      <div class="drawer-header">
+        <button class="back" id="back-main">‹ Înapoi</button>
+        <span class="drawer-title">Colinde</span>
+        <button class="icon-btn" id="close-colinde" aria-label="Închide">✕</button>
+      </div>
+      <nav>
+        {
+          categories.filter((cat) => cat.carols.length > 0).map((cat) => (
+            <div>
+              <div class="drawer-cat">{cat.title}</div>
+              {cat.carols.map((carol) => (
+                <a class="drawer-song" href={`/#${carol.id}`} data-song={carol.id}>
+                  {carol.title}
+                </a>
+              ))}
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <slot />
+
+    <script is:inline>
+      // ---- Theme toggle ----
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      function syncIcon() {
+        icon.textContent = root.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
+      }
+      syncIcon();
+
+      // ---- Top bar: solid once scrolled past most of the hero ----
+      const topbar = document.getElementById("topbar");
+      function onScroll() {
+        // Switch to the solid bar after scrolling ~60% of the viewport height
+        // (i.e. once the poster is mostly out of view).
+        const trigger = window.innerHeight * 0.6;
+        topbar.classList.toggle("scrolled", window.scrollY > trigger);
+      }
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      toggle.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+        syncIcon();
+        // Let the hero (if present) react to the new theme.
+        window.dispatchEvent(new CustomEvent("themechange", { detail: { theme: next } }));
+      });
+
+      // ---- Drawer logic ----
+      const scrim = document.getElementById("scrim");
+      const drawerMain = document.getElementById("drawer-main");
+      const drawerColinde = document.getElementById("drawer-colinde");
+
+      function openDrawer(d) {
+        d.classList.add("open");
+        d.setAttribute("aria-hidden", "false");
+        scrim.classList.add("open");
+      }
+      function closeAll() {
+        drawerMain.classList.remove("open");
+        drawerColinde.classList.remove("open");
+        drawerMain.setAttribute("aria-hidden", "true");
+        drawerColinde.setAttribute("aria-hidden", "true");
+        scrim.classList.remove("open");
+        document.getElementById("burger").setAttribute("aria-expanded", "false");
+      }
+
+      document.getElementById("burger").addEventListener("click", () => {
+        openDrawer(drawerMain);
+        document.getElementById("burger").setAttribute("aria-expanded", "true");
+      });
+      document.getElementById("close-main").addEventListener("click", closeAll);
+      document.getElementById("close-colinde").addEventListener("click", closeAll);
+      scrim.addEventListener("click", closeAll);
+
+      document.getElementById("open-colinde").addEventListener("click", () => {
+        drawerMain.classList.remove("open");
+        openDrawer(drawerColinde);
+      });
+      document.getElementById("back-main").addEventListener("click", () => {
+        drawerColinde.classList.remove("open");
+        openDrawer(drawerMain);
+      });
+
+      // Tapping a song closes the drawers; the anchor jump handles navigation.
+      document.querySelectorAll(".drawer-song").forEach((a) => {
+        a.addEventListener("click", closeAll);
+      });
+
+      // Close on Escape.
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeAll();
+      });
+    </script>
+  </body>
+</html>

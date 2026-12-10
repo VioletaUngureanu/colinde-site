@@ -1,0 +1,204 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { categories } from "../data/repertoriu-helper.js";
+
+// A line is a chorus/refrain ONLY if it is explicitly marked with "R:" (or
+// "Refren:") in the data. No heuristics — the marker is the single source of
+// truth. Chorus lines render in italics with the marker hidden.
+function isChorusLine(line) {
+  return /^\s*(?:r:|refren\s*:?)/i.test(line);
+}
+
+// Strip the detection-only prefix ("R:" / "Refren:") so it marks a chorus line
+// without being shown to the reader.
+function displayText(line) {
+  return line.replace(/^\s*(?:r:|refren\s*:?)\s*/i, "");
+}
+
+// Split lyrics into stanzas (blank-line separated), each a list of marked lines.
+// Each line carries its chorus flag and the cleaned text actually shown.
+function stanzasOf(lyrics) {
+  return lyrics
+    .split(/\n\s*\n/)
+    .map((stanza) =>
+      stanza
+        .split("\n")
+        .map((raw) => ({ text: displayText(raw), chorus: isChorusLine(raw) }))
+    );
+}
+---
+
+<Layout title="Concert de Colinde Vechi">
+  <!-- ================= HERO ================= -->
+  <!-- Static full-screen poster with snow hills at the bottom. No animation. -->
+  <section class="hero" id="hero">
+    <picture class="hero-img">
+      <source media="(min-width: 768px)" srcset="/images/hero-desktop.png" />
+      <img src="/images/hero-mobile.png" alt="Concert de Colinde Vechi — Cluj-Napoca" />
+    </picture>
+
+    <!-- Snow hills at the bottom (white in light mode, black in dark mode) -->
+    <div class="snow-hills" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none" width="100%" height="100%">
+        <path
+          fill="var(--hills)"
+          d="M0,160 C240,90 420,200 720,150 C1020,100 1200,210 1440,140 L1440,220 L0,220 Z"
+        ></path>
+        <path
+          fill="var(--hills)"
+          opacity="0.85"
+          d="M0,190 C260,140 500,210 720,180 C980,150 1180,215 1440,175 L1440,220 L0,220 Z"
+        ></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ================= REPERTOIRE ================= -->
+  <main class="repertoire">
+    {
+      categories.map((cat) => {
+        return (
+          <section class="category" id={`cat-${cat.id}`}>
+            <h2 class="category-title">{cat.title}</h2>
+
+            <div class="category-body">
+              {cat.carols.map((carol) => (
+                <article class="carol" id={carol.id}>
+                  <h3 class="carol-title">{carol.title}</h3>
+                  {carol.details.filter((line) => line.trim() !== "").length > 0 && (
+                    <div class="carol-details">
+                      {carol.details
+                        .filter((line) => line.trim() !== "")
+                        .map((line) => (
+                          <p class="carol-detail">{line}</p>
+                        ))}
+                    </div>
+                  )}
+                  {carol.lyrics.trim() !== "" ? (
+                    <div class="carol-lyrics">
+                      {stanzasOf(carol.lyrics).map((stanza) => (
+                        <p class="stanza">
+                          {stanza.map((ln, i) => (
+                            <Fragment>
+                              {ln.chorus ? <em class="chorus">{ln.text}</em> : ln.text}
+                              {i < stanza.length - 1 && <br />}
+                            </Fragment>
+                          ))}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p class="carol-tbd"> </p>
+                  )}
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <!-- ================= FINAL ================= -->
+    <section class="finale">
+      <h2 class="finale-msg">Sărbători fericite!</h2>
+      <a class="btn" href="/doneaza">Donează!</a>
+      <p class="feedback-link"><a href="/parere">Spune-ne părerea ta →</a></p>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  /* ---------- HERO ---------- */
+  /* Static full-screen poster; scroll straight into the carols below. */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 520px;
+    overflow: hidden;
+    background: var(--red);
+  }
+  .hero-img,
+  .hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-img img { object-fit: cover; object-position: center top; }
+
+  .snow-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18vh;
+    max-height: 200px;
+    z-index: 2;
+    filter: drop-shadow(0 -4px 12px rgba(0, 0, 0, 0.12));
+  }
+
+  /* ---------- REPERTOIRE ---------- */
+  .repertoire {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 72px 20px 0;
+  }
+  .category { margin-bottom: 8px; position: relative; }
+  .category-title {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent-2);
+    padding-bottom: 8px;
+    margin: 40px 0 24px;
+  }
+
+  .carol { margin-bottom: 40px; }
+  .carol-title {
+    font-size: 1.6rem;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .carol-details { margin: 0 0 16px; }
+  .carol-detail {
+    margin: 0;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+  .carol-lyrics { font-size: 1.15rem; }
+  .stanza { margin: 0 0 1.3rem; }
+  /* Chorus / refrain lines: italic so they read as distinct from the verses. */
+  .chorus { font-style: italic; opacity: 0.82; }
+  .carol-tbd {
+    color: var(--muted);
+    font-style: italic;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- FINALE ---------- */
+  .finale {
+    text-align: center;
+    padding: 60px 20px 100px;
+  }
+  .feedback-link {
+    margin-top: 22px;
+    font-size: 1rem;
+  }
+  .feedback-link a { color: var(--muted); }
+  .feedback-link a:hover { color: var(--accent); }
+  .finale-msg {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .carol-title { font-size: 1.9rem; }
+    .finale-msg { font-size: 2.6rem; }
+  }
+</style>
+
