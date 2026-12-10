@@ -117,12 +117,6 @@
             "Sursă: Arhiva de folclor"
           ],
           "lyrics": "i, Colo josu, mai din josu\nR: Hoi lerum, dai lerum, Domnie\nColo-n jos în prundu mării.\n\ni, Multă lume-i d-adunată,\nR: Hoi lerum, dai lerum, Domnie\nD-adunată-i, gomonită-i.\n\ni, Tot boieri de-așei bătrâniu\nR: Hoi lerum, dai lerum, Domnie\nȘî cu sfinț-îs mestăcațu.\n\ni, Șe tăt staț șî-mi gomonițu,\nR: Hoi lerum, dai lerum, Domnie\nȘî pă Domnu-L pomenițu?\n\ni, Poace pă Domnu nu-L șcițu?\nR: Hoi lerum, dai lerum, Domnie\n- Noi pă Domnu că L-om șcire,\n\ni, Noi pă Domnu vi L-om spune!\nR: Hoi lerum, dai lerum, Domnie\nColo susu-i, mai din susu.\n\ni, Spre ceru de răsăritu,\nR: Hoi lerum, dai lerum, Domnie\nFrumos Domnu S-o ivitu\n\ni, Tot în țole de bumbacu,\nR: Hoi lerum, dai lerum, Domnie\nCu trii ruj-încomanatu,\n\ni, Din grăice-s zugrăvice,\nR: Hoi lerum, dai lerum, Domnie\nCu arjinț-acoperice.\n\ni, Și-mi fiț vesăli mari boieriu,\nR: Hoi lerum, dai lerum, Domnie\nCa-ntr-acești mari sărbători."
-        },
-        {
-          "id": "colinda-ovidiu",
-          "title": "Colindă Jupânu Gazdă",
-          "details": ["", ""],
-          "lyrics": ""
         }
       ]
     },
@@ -152,7 +146,7 @@
             "Colindă. Ulm, Hunedoara. Inf. Blaj Ana Maria, 2017. Culegător: Ioan Bocșa, Stan Alina.",
             "Sursa: Ioan Bocșa și Ansamblul „Icoane”"
           ],
-          "lyrics": "Sara dalb-a lui Crășiunu,\nR: Domnului, Doamnie!\nȘe-o șinat-o șest domn bunu.\n\nPână domnu ș-o șinatu,\nR: Domnului, Doamnie!\nLui Dumniezău s-o rugatu.\n\nDin șia sfântă rugășiune\nR: Domnului, Doamnie!\nS-o făcutu-s-o lumină.\n\nLungă, groasă, vederoasă,\nR: Domnului, Doamnie!\nC-un vârfșor de-ajunje-n șeriu,\n\nGrăi Dzău șî Dumniedzău:\nR: Domnului, Doamnie!\n- D-asta-i sara lui Crășiunu,\n\nDe-o șinat-o șest domn bunu,\nR: Domnului, Doamnie!\nȘe-o șinat-o șest domn bunu,\n\nȘ-oi, te, domn bun, vesăleșce\nR: Domnului, Doamnie!\nȘ-o-nchinăm cu sănătace!"
+          "lyrics": "Sara dalb-a lui Crășiunu,\nR: Domnului, Doamnie!\nȘe-o șinat-o șest domn bunu.\n\nPână domnu ș-o șinatu,\nR: Domnului, Doamnie!\nLui Dumniezău s-o rugatu.\n\nDin șia sfântă rugășiune\nR: Domnului, Doamnie!\nS-o făcutu-s-o lumină.\n\nLungă, groasă, vederoasă,\nR: Domnului, Doamnie!\nC-un vârfșor de-ajunje-n șeriu,\n\nGrăi Dzău șî Dumniedzău:\nR: Domnului, Doamnie!\n- D-asta-i sara lui Crășiunu,\n\nȘi-o șinat-o șest domn bunu,\nR: Domnului, Doamnie!\nȘe-o șinat-o șest domn bunu,\n\nȘ-oi, te, domn bun, vesăleșce\nR: Domnului, Doamnie!\nȘ-o-nchinăm cu sănătace!"
         },
         {
           "id": "ferice-ferice",
@@ -191,13 +185,19 @@
       "title": "Alte tematici",
       "carols": [
         {
+          "id": "colinda-ovidiu",
+          "title": "Colindă Jupânu Gazdă",
+          "details": ["", ""],
+          "lyrics": ""
+        },
+        {
           "id": "cununa-sfanta-domn-din-ceriu",
           "title": "Cunună sfântă, Domn din ceriu",
           "details": [
             "Oprea Cârțișoara, Sibiu. Inf.: grup bărbați. Cul.: Traian Cânduleț, 1973. Tr.: Alina Stan.",
             "Sursă: Arhiva de folclor"
           ],
-          "lyrics": "R: Cunună sfântă, Domn din cer,\nCâmp Ierusalimului,\nFace-o dalbă mănăstire.\n\nR: Cunună sfântă, Domn din cer,\nFăclii galbene de ceară.\nSlujba-i mare, cine-o face?\n\nR: Cunună sfântă, Domn din cer,\nFace-o nouă popi de țară,\nȘi cu nouă dicei.\n\nR: Cunună sfântă, Domn din cer,\nDe cu sear-o vecernie,\nMiez de noapte-o Liturghie.\n\nR: Cunună sfântă, Domn din cer,\nMai la ziu-o-van-ghelie,\nEvanghelia ce-o cânta\n\nR: Cunună sfântă, Domn din cer,\nDumnezeu s-o bucuratu,\nDin cuvânt și-o cuvântatu.\n\nR: Cunună sfântă, Domn din cer,\nIa, Petre, aripile\nŞi te cobori cetinel.\n\nR: Cunună sfântă, Domn din cer,\nLa cea dalbă mănăstire\nŞi ia, Petre, sama bine:\n\nR: Cunună sfântă, Domn din cer,\nCine face-această slujbă\n'Ceastă slujbă, 'ceastă rugă.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai:\nȘi din roada grâului.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai,\nŞi din vița vinului.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai,\nCel mai bun locşor din Rai.\n\nR: Cunună sfântă, Domn din cer,\nSă fiți, domni buni, sănătoși\nDinaintea lui Hristos!"
+          "lyrics": "R: Cunună sfântă, Domn din cer,\nCâmp Ierusalimului,\nFace-o dalbă mănăstire.\n\nR: Cunună sfântă, Domn din cer,\nFăclii galbene de ceară.\nSlujba-i mare, cine-o face?\n\nR: Cunună sfântă, Domn din cer,\nFace-o nouă popi de țară,\nȘi cu nouă diocei.\n\nR: Cunună sfântă, Domn din cer,\nDe cu sear-o vecernie,\nMiez de noapte-o Liturghie.\n\nR: Cunună sfântă, Domn din cer,\nMai la ziu-o-van-ghelie,\nEvanghelia ce-o cânta\n\nR: Cunună sfântă, Domn din cer,\nDumnezeu s-o bucuratu,\nDin cuvânt și-o cuvântatu.\n\nR: Cunună sfântă, Domn din cer,\nIa, Petre, aripile\nŞi te cobori cetinel.\n\nR: Cunună sfântă, Domn din cer,\nLa cea dalbă mănăstire\nŞi ia, Petre, sama bine:\n\nR: Cunună sfântă, Domn din cer,\nCine face-această slujbă\n'Ceastă slujbă, 'ceastă rugă.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai:\nȘi din roada grâului.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai,\nŞi din vița vinului.\n\nR: Cunună sfântă, Domn din cer,\nŞ-apoi Petre să le dai,\nCel mai bun locşor din Rai.\n\nR: Cunună sfântă, Domn din cer,\nSă fiți, domni buni, sănătoși\nDinaintea lui Hristos!"
         },
         {
           "id": "sus-la-ghita-ghinului",
@@ -271,7 +271,7 @@
           "id": "multamim-la-gazd-a-nostru",
           "title": "Mulțămim la gazd-a nostru",
           "details": ["Mulțămită.", "Sursă: Arhiva de folclor"],
-          "lyrics": "Mulțumim la gazd-a nostru\nR: Gazdă bună\nMulțumim la gazd-a nostru\n\nCă ne-o găzdălit frumosu\nR: Gazdă bună\nCă ne-o găzdălit frumosu\n\nCu colaci și cu răchie\nR: Gazdă bună\nȘi cu mare omenie.\n\nRămâi gazdă sănătoasă\nR: Gazdă bună\nNoi plecăm la altă casă\n\nȘi la câți or fi pi-acile\nR: Gazdă bună\nNoi la toți le-om mulțumire!"
+          "lyrics": "Mulțumim la gazd-a nostru\nR: Gazdă bună\nMulțumim la gazd-a nostru\n\nCă ne-o găzdălit frumosu\nR: Gazdă bună\nCă ne-o găzdălit frumosu\n\nCu colaci și cu răchie\nR: Gazdă bună\nȘi cu mare omenie.\n\nRămâi gazdă sănătoasă\nR: Gazdă bună\nNoi merem la altă casă\n\nȘi la câți or fi pi-acile\nR: Gazdă bună\nNoi la toți le-om mulțumire!"
         },
         {
           "id": "sara-buna-gazda-buna",
